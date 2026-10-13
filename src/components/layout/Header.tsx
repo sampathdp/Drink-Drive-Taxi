@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlignRight, Mail, MapPinned, PhoneCall, Search } from "lucide-react";
+import { AlignRight, Mail, MapPinned, PhoneCall } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { telHref } from "@/lib/utils";
 import { Logo } from "@/components/ui/Logo";
@@ -10,7 +10,7 @@ import { ButtonLink } from "@/components/ui/AnimatedButton";
 import { TopBar } from "./TopBar";
 import { DesktopNavigation } from "./DesktopNavigation";
 import { MobileNavigation } from "./MobileNavigation";
-import { SearchPopup, SideBox } from "./Overlays";
+import { SideBox } from "./Overlays";
 
 function Burger({ open, onClick }: { open: boolean; onClick: () => void }) {
   return (
@@ -24,12 +24,9 @@ function Burger({ open, onClick }: { open: boolean; onClick: () => void }) {
   );
 }
 
-function HeaderActions({ onSearch, onSide }: { onSearch: () => void; onSide: () => void }) {
+function HeaderActions({ onSide }: { onSide: () => void }) {
   return (
     <div className="header-actions">
-      <button type="button" className="header-actions__icon" onClick={onSearch} aria-label="Search">
-        <Search size={24} />
-      </button>
       <button type="button" className="header-actions__icon" onClick={onSide} aria-label="Company information">
         <AlignRight size={26} />
       </button>
@@ -43,13 +40,11 @@ function HeaderActions({ onSearch, onSide }: { onSearch: () => void; onSide: () 
 export function Header() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [sideOpen, setSideOpen] = useState(false);
   const [sticky, setSticky] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const closeSearch = useCallback(() => setSearchOpen(false), []);
   const closeSide = useCallback(() => setSideOpen(false), []);
 
   // Sticky bar appears once the full header has scrolled out of view.
@@ -67,7 +62,6 @@ export function Header() {
   if (pathname !== lastPath) {
     setLastPath(pathname);
     setMenuOpen(false);
-    setSearchOpen(false);
     setSideOpen(false);
   }
 
@@ -114,7 +108,7 @@ export function Header() {
           <div className="container">
             <div className="nav-bar__inner">
               <DesktopNavigation />
-              <HeaderActions onSearch={() => setSearchOpen(true)} onSide={() => setSideOpen(true)} />
+              <HeaderActions onSide={() => setSideOpen(true)} />
             </div>
           </div>
         </div>
@@ -125,9 +119,6 @@ export function Header() {
           <Logo />
           <DesktopNavigation label="Sticky" />
           <div className="header-actions">
-            <button type="button" className="header-actions__icon" onClick={() => setSearchOpen(true)} aria-label="Search">
-              <Search size={22} />
-            </button>
             <ButtonLink href="/booking" className="header-btn">
               Book a Driver
             </ButtonLink>
@@ -137,7 +128,6 @@ export function Header() {
       </div>
 
       <MobileNavigation open={menuOpen} onClose={closeMenu} />
-      <SearchPopup open={searchOpen} onClose={closeSearch} />
       <SideBox open={sideOpen} onClose={closeSide} />
     </>
   );
