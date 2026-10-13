@@ -190,8 +190,8 @@ export const siteConfig = {
     enabled: true,
   },
 
-  /** Testimonials in src/data/testimonials.ts are samples until replaced with verified reviews */
-  testimonialsAreSamples: true,
+  /** Testimonials in src/data/testimonials.ts are real Google reviews (copied 13 Oct 2026) */
+  testimonialsAreSamples: false,
 } as const;
 
 export type SiteConfig = typeof siteConfig;

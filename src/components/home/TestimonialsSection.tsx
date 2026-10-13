@@ -32,7 +32,7 @@ export async function TestimonialsSection() {
                   {live.rating ? `Rated ${live.rating.toFixed(1)} / 5 on Google` : "Reviews on Google"}
                   {live.total ? ` (${live.total} reviews)` : ""}
                 </a>
-              ) : siteConfig.rating.show ? (
+              ) : siteConfig.testimonialsAreSamples && siteConfig.rating.show ? (
                 <>
                   <a href={siteConfig.rating.href} target="_blank" rel="noopener noreferrer" style={linkStyle}>
                     {siteConfig.rating.text} ({siteConfig.rating.detail})
@@ -40,7 +40,13 @@ export async function TestimonialsSection() {
                   . The reviews below are samples.
                 </>
               ) : (
-                "What customers say about us."
+                <>
+                  Real reviews from our customers on{" "}
+                  <a href={profileUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                    Google
+                  </a>
+                  .
+                </>
               )
             }
           />
