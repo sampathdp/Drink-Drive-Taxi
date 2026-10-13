@@ -1,5 +1,7 @@
 import Image from "next/image";
+import { CircleCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { whyChooseUs } from "@/data/services";
 import { telHref } from "@/lib/utils";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TaxiPin } from "@/components/ui/Icons";
@@ -13,7 +15,7 @@ function RotatingBadge() {
         </defs>
         <text>
           <textPath href="#badge-circle" startOffset="0">
-            PROFESSIONAL • RELIABLE • TRUSTED • 24/7 •
+            PROFESSIONAL • RESPONSIBLE • SAFE • 24/7 •
           </textPath>
         </text>
       </svg>
@@ -22,8 +24,31 @@ function RotatingBadge() {
   );
 }
 
-export function AboutSection() {
+/** CLIENT COPY — home intro ("home") and About Us introduction ("about"). */
+const copy = {
+  home: {
+    sub: "Professional Designated Driver Service in Sri Lanka",
+    title: <>Drink and drive? We&rsquo;ll drive you home safely!</>,
+    desc: [
+      "Enjoy your night out without worrying about driving home. Our service provides a professional driver to drive your own vehicle safely to your destination.",
+    ],
+    listTitle: "Why choose us?",
+  },
+  about: {
+    sub: "About Our Company",
+    title: <>Your safety is our priority</>,
+    desc: [
+      `${siteConfig.name} is a professional designated driver service in Sri Lanka, committed to providing convenient, reliable, and responsible driving solutions.`,
+      "We help individuals, families, VIP customers, and corporate clients who need a driver to drive their own vehicle home after a night out, social event, business meeting, or other occasion.",
+      "We believe that responsible driving helps protect lives and makes our roads safer. Our goal is to make it easier for customers to choose a safe alternative whenever they do not wish to drive themselves.",
+    ],
+    listTitle: null,
+  },
+};
+
+export function AboutSection({ variant = "home" }: { variant?: "home" | "about" }) {
   const { founder, contact } = siteConfig;
+  const c = copy[variant];
   const initials = founder.name
     .split(" ")
     .map((p) => p[0])
@@ -45,13 +70,25 @@ export function AboutSection() {
         </div>
 
         <div>
-          <SectionHeading
-            sub="About Our Company"
-            id="about-title"
-            title={<>Enjoy your night — we&rsquo;ll drive you home safely!</>}
-            desc={`${siteConfig.name} is a professional drink & drive and designated driver service based in Galle. When you have had a drink, an experienced driver comes to you and drives you home safely in your own vehicle — 24 hours a day, serving Colombo and islandwide.`}
-            anim="fade-right"
-          />
+          <SectionHeading sub={c.sub} id="about-title" title={c.title} desc={c.desc[0]} anim="fade-right" />
+          {c.desc.slice(1).map((p) => (
+            <p key={p.slice(0, 24)} className="about__text" data-anim="fade-right">
+              {p}
+            </p>
+          ))}
+          {c.listTitle && (
+            <div data-anim="fade-right" data-anim-delay="200">
+              <h3 className="about__list-title">{c.listTitle}</h3>
+              <ul className="about__list">
+                {whyChooseUs.map((item) => (
+                  <li key={item}>
+                    <CircleCheck size={20} aria-hidden="true" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="about__founder" data-anim="fade-right" data-anim-delay="300">
             {founder.show && (
               <>

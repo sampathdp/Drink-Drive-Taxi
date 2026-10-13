@@ -16,24 +16,25 @@ const signature = Allura({ subsets: ["latin"], weight: "400", variable: "--font-
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Drink & Drive Service, Galle`,
+    default: `${siteConfig.name} — Drink and Drive Service Sri Lanka`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
+  keywords: [...siteConfig.keywords],
   icons: { icon: siteConfig.logo.src, apple: siteConfig.logo.src },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     locale: siteConfig.locale,
-    title: `${siteConfig.name} — Drink & Drive Service, Galle`,
+    title: `${siteConfig.name} — Drink and Drive Service Sri Lanka`,
     description: siteConfig.description,
     images: [{ url: "/images/gshc/night-city-drive.jpg", width: 1600, height: 1200, alt: `${siteConfig.name} — designated driver service` }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Drink & Drive Service, Galle`,
+    title: `${siteConfig.name} — Drink and Drive Service Sri Lanka`,
     description: siteConfig.description,
     images: ["/images/gshc/night-city-drive.jpg"],
   },
@@ -65,6 +66,8 @@ function LocalBusinessJsonLd() {
     openingHours: siteConfig.openingHoursSpec,
     description: siteConfig.description,
     location: fullAddress,
+    taxID: siteConfig.registration.tin,
+    knowsAbout: siteConfig.keywords,
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

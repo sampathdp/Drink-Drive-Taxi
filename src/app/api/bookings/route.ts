@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const { company, contactPreference, ...data } = parsed.data;
+  const { company, ...data } = parsed.data;
   // Honeypot filled → silently accept without storing (bots get no signal).
   if (company) {
     return NextResponse.json({ ok: true, id: "BK-IGNORED", persisted: false, mode: "ignored", message: "Thank you." });
@@ -33,7 +33,6 @@ export async function POST(req: Request) {
   const booking: Booking = {
     id: createBookingId(),
     ...data,
-    notes: [data.notes, `Preferred confirmation: ${contactPreference}`].filter(Boolean).join("\n"),
     status: "pending",
     createdAt: new Date().toISOString(),
   };
@@ -52,7 +51,7 @@ export async function POST(req: Request) {
     persisted: store.persistent,
     mode: store.label,
     message: store.persistent
-      ? "Thank you! Our team will contact you shortly to confirm availability and the cost. Your driver is not confirmed until you hear from us."
+      ? "Thank you! Our team will contact you shortly Your booking will be confirmed only after our team verifies the driver's availability and the agreed-upon fare."
       : "We checked your booking details, but online bookings are not yet connected to our team.",
   });
 }

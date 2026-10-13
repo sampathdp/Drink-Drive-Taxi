@@ -13,9 +13,9 @@ import { VehicleIllustration } from "@/components/vehicles/VehicleIllustration";
  */
 export function EasyBookingSection() {
   const features = [
-    { icon: MapPinned, title: "Share your location on WhatsApp!" },
-    { icon: Clock3, title: "Available 24 hours, 7 days!" },
-    { icon: Receipt, title: "Cost confirmed before you go!" },
+    { icon: MapPinned, title: "Share your pickup & destination!" },
+    { icon: Clock3, title: "Available 24/7 for booking requests!" },
+    { icon: Receipt, title: "Fare confirmed before you go!" },
   ];
   return (
     <section className="section easy-sec" aria-labelledby="easy-title">
@@ -25,7 +25,7 @@ export function EasyBookingSection() {
             sub="Online Booking"
             id="easy-title"
             title={<>Book in a minute and start your journey!</>}
-            desc="Call or WhatsApp 078 333 9188, or book online. Our team confirms availability and the cost, then your driver meets you wherever you are."
+            desc={`Contact us by phone or WhatsApp on ${siteConfig.contact.phone}, or book online. Confirm the fare and booking details, and our driver meets you at the agreed location.`}
           />
           <div className="easy-features" data-anim="stagger">
             {features.map((f) => (

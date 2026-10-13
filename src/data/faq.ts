@@ -1,23 +1,23 @@
-/** FAQ for Go Safe Home Drivers. Answers marked with policy details should be confirmed by the client. */
+/** FAQ for Go Safe Home Drivers — answers follow the client's website copy (13 Oct 2026). */
 export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
   {
     category: "How It Works",
     items: [
       {
-        q: "What is a drink & drive service?",
-        a: "If you have been drinking, we send a professional driver to you. The driver drives your own vehicle and takes you and your passengers home safely — so your car comes home too.",
+        q: "What is a drink and drive service?",
+        a: "Enjoy your evening without driving after drinking. We provide a professional driver to drive your own vehicle safely to your destination.",
       },
       {
-        q: "Are you available at night?",
-        a: "Yes. We are available 24 hours a day, 7 days a week, including late nights, weekends and holidays.",
+        q: "How does your service work?",
+        a: "Contact us by phone or WhatsApp, share your pickup location and destination, and confirm the fare and booking details. Our driver meets you at the agreed location and drives your vehicle to your destination.",
       },
       {
         q: "Which areas do you cover?",
-        a: "We are based in Galle and serve Colombo, the Southern Province and other parts of the island on request. Tell us your pickup and drop-off and we will confirm.",
+        a: "Colombo and islandwide service arrangements, subject to driver availability. Our head office is in Galle and our Colombo service location is on Leslie Ranagala Mawatha, Borella.",
       },
       {
-        q: "Can my friends travel with me?",
-        a: "Yes — passengers can ride home with you in your vehicle, up to the number of seats it has.",
+        q: "Are you available at night?",
+        a: "Yes. We are available 24/7 for booking requests, and our Night Driver Service is for customers who need a driver late at night.",
       },
     ],
   },
@@ -26,32 +26,32 @@ export const faqs: { category: string; items: { q: string; a: string }[] }[] = [
     items: [
       {
         q: "How do I book a driver?",
-        a: "Call or WhatsApp 078 333 9188, or use the online booking form. Sharing your WhatsApp location pin helps the driver find you quickly.",
+        a: "Call or WhatsApp us, or complete the online booking form with your name, contact number, WhatsApp number, pickup location, destination, date, preferred pickup time, vehicle type and any additional requirements.",
       },
       {
-        q: "Is my booking confirmed when I submit the online form?",
-        a: "No. The form sends a request. Your booking is confirmed only when our team contacts you by phone or WhatsApp.",
+        q: "How far in advance should I book?",
+        a: "Please request your booking at least two hours in advance whenever possible.",
       },
       {
-        q: "Should I book in advance?",
-        a: "For weddings, parties and busy nights such as New Year we recommend booking ahead. For same-night requests, call or WhatsApp us.",
+        q: "When is my booking confirmed?",
+        a: "Your booking will be confirmed only after our team verifies the driver's availability and the agreed-upon fare.",
       },
     ],
   },
   {
-    category: "Your Vehicle & Cost",
+    category: "Your Vehicle & Fare",
     items: [
       {
-        q: "What vehicles can your drivers drive?",
-        a: "Cars, hybrids, SUVs, jeeps, vans and luxury vehicles. Please tell us the make, model and whether it is automatic or manual when you book so we can send a suitable driver.",
+        q: "Whose vehicle is used?",
+        a: "Your own. Our driver drives your vehicle, so it comes home with you. Please tell us the vehicle type when you book.",
       },
       {
         q: "How much does it cost?",
-        a: "The cost depends on the distance, time of day and any waiting time. We confirm the price with you before the trip.",
+        a: "The fare depends on your journey. We confirm the fare and booking details with you before the trip.",
       },
       {
-        q: "What about insurance?",
-        a: "Please ask our team about cover and responsibilities before your trip — we are happy to explain how it works.",
+        q: "Do you provide drivers for hotels, events and companies?",
+        a: "Yes. We arrange drivers for VIP customers, corporate clients, hotels, restaurants, parties and events, subject to availability.",
       },
     ],
   },

@@ -1,130 +1,129 @@
 import type { Service } from "@/types";
 
 /**
- * Services for Go Safe Home Drivers. The core service (drink & drive /
- * designated driver, 24/7, in the customer's own vehicle) is verified from
- * the Facebook intro; the other packages are suggested — confirm with the client.
+ * Services for Go Safe Home Drivers — titles and descriptions follow the
+ * client's website copy (13 Oct 2026). Highlights and benefits only restate
+ * points from that copy; confirm any additions with the client.
  */
 export const services: Service[] = [
   {
     slug: "drink-and-drive",
-    title: "Drink & Drive Service",
-    short: "Had a drink? Our professional driver drives you home safely in your own car — 24/7.",
+    title: "Drink and Drive Service",
+    short: "Enjoy your evening without driving after drinking. Book a driver to drive your own vehicle to your destination.",
     image: "/images/gshc/night-city-drive.jpg",
     imageAlt: "City lights seen from inside a car driving at night",
     vehicle: "sedan",
     intro: [
-      "Never risk driving after drinking. Call or message us and a professional driver will meet you at your location, take the wheel of your own vehicle and drive you home safely.",
-      "Your car comes home with you, so there is nothing to collect the next morning — and you, your friends and everyone else on the road stay safe.",
+      "Enjoy your evening without driving after drinking. Book a driver to drive your own vehicle to your destination.",
+      "Don't drink and drive — call or WhatsApp us and a professional, responsible driver will meet you at the agreed location and drive you home safely in your own vehicle.",
     ],
     highlights: [
-      { title: "Available 24/7", text: "Day or night, every day of the year." },
-      { title: "Your Own Car", text: "We drive your vehicle — it comes home with you." },
-      { title: "Experienced Drivers", text: "Safe, reliable and trusted." },
-      { title: "Book in Minutes", text: "Call, WhatsApp or book online." },
+      { title: "Available 24/7", text: "Booking requests any time, day or night." },
+      { title: "Your Own Vehicle", text: "Driven by our professional driver." },
+      { title: "Responsible Drivers", text: "Professional, safety-first driving." },
+      { title: "Easy Booking", text: "Phone, WhatsApp or online form." },
     ],
     benefits: [
-      "No need to leave your car behind overnight",
-      "Avoid the risks and penalties of drink driving",
-      "Passengers travel home with you",
-      "Pickups from hotels, restaurants, bars and private parties",
+      "Your own vehicle comes home with you",
+      "Avoid the risks of drink driving",
+      "Convenient phone and WhatsApp bookings",
+      "Colombo and islandwide service arrangements",
     ],
   },
   {
-    slug: "designated-driver",
-    title: "Designated Driver",
-    short: "Book a dedicated driver for the evening so everyone can enjoy the occasion.",
-    image: "/images/gshc/driver-wheel.jpg",
-    imageAlt: "Driver's hand on the steering wheel of a car",
-    vehicle: "executive",
-    intro: [
-      "Planning an evening out? Book a designated driver in advance. Your driver can take you to the venue, wait or return at an agreed time, and bring everyone home in your vehicle.",
-      "Ideal for birthdays, office parties, reunions and dinners where you would rather not worry about who is driving.",
-    ],
-    highlights: [
-      { title: "Pre-Booked", text: "Reserve your driver ahead of time." },
-      { title: "Flexible Timing", text: "Agree a pickup time that suits you." },
-      { title: "Professional", text: "Polite, well-presented drivers." },
-      { title: "Peace of Mind", text: "Everyone gets home safely." },
-    ],
-    benefits: ["Birthdays, reunions and office parties", "Return trips in one booking", "No parking or taxi hassle", "Your car is home by the end of the night"],
-  },
-  {
-    slug: "party-and-night-out",
-    title: "Party & Night Out",
-    short: "Enjoy the party — we'll be ready to drive you home when the night is over.",
-    image: "/images/gshc/bar-night.jpg",
-    imageAlt: "Bartenders serving drinks in a busy bar",
-    vehicle: "hybrid",
-    intro: [
-      "Parties, concerts and nights out are more fun when you don't have to stay sober to drive. Send us your location when you're ready to leave and we'll get you and your car home.",
-      "Pre-book for big nights such as New Year, Avurudu celebrations or weekend events, when demand is high.",
-    ],
-    highlights: [
-      { title: "Late-Night Pickups", text: "We work while you celebrate." },
-      { title: "WhatsApp Location", text: "Share your pin for a quick pickup." },
-      { title: "Group Friendly", text: "Friends ride home with you." },
-      { title: "Pre-Book Big Nights", text: "Secure a driver in advance." },
-    ],
-    benefits: ["Clubs, bars, hotels and private parties", "Weekend and holiday bookings", "Friends travel home together", "No car left behind"],
-  },
-  {
-    slug: "weddings-and-events",
-    title: "Weddings & Events",
-    short: "Drivers for wedding guests, families and VIPs so the celebration ends safely.",
-    image: "/images/gshc/wedding-car.jpg",
-    imageAlt: "Bride and groom sitting in a car on their wedding day",
-    vehicle: "limo",
-    intro: [
-      "Weddings, homecomings and family functions often go late. Book one or more drivers to get guests and family members home safely in their own vehicles.",
-      "Tell us how many vehicles and the expected finishing time, and we will plan the drivers you need.",
-    ],
-    highlights: [
-      { title: "Multiple Drivers", text: "Cover several family vehicles." },
-      { title: "Planned Timing", text: "Drivers ready when the event ends." },
-      { title: "Well Presented", text: "Smart, courteous drivers." },
-      { title: "VIP Care", text: "Discreet service for special guests." },
-    ],
-    benefits: ["Weddings and homecomings", "Family functions and parties", "Corporate events", "Hotel receptions"],
-  },
-  {
-    slug: "long-trips-and-outstation",
-    title: "Long Trips & Outstation",
-    short: "Hire a driver for long journeys in your own vehicle — Galle, Colombo and islandwide.",
+    slug: "night-driver",
+    title: "Night Driver Service",
+    short: "Need a driver late at night? Contact us to arrange a driver for your journey.",
     image: "/images/gshc/dusk-highway.jpg",
     imageAlt: "Highway seen from a car dashboard at dusk",
-    vehicle: "suv",
+    vehicle: "executive",
     intro: [
-      "Tired of driving long distances yourself? Hire an experienced driver for trips between Galle, Colombo and other parts of the island while you relax in your own vehicle.",
-      "Perfect for family trips, business travel and journeys after a long flight.",
+      "Need a driver late at night? Contact us to arrange a driver for your journey.",
+      "Whether you are tired after a long day or would simply rather not drive at night, our driver will drive your own vehicle safely to your destination.",
     ],
     highlights: [
-      { title: "Islandwide", text: "Trips across Sri Lanka on request." },
-      { title: "Relax on the Way", text: "Rest while we drive." },
-      { title: "Experienced", text: "Drivers used to long routes." },
-      { title: "Agreed Quote", text: "Confirm the cost before you travel." },
+      { title: "Late-Night Journeys", text: "Request a driver at any hour." },
+      { title: "Your Own Vehicle", text: "We drive, you relax." },
+      { title: "Professional Drivers", text: "Responsible and reliable." },
+      { title: "Fare Agreed First", text: "Confirmed before the journey." },
     ],
-    benefits: ["Galle ⇄ Colombo trips", "Family holidays and pilgrimages", "Business trips", "One-way or return"],
+    benefits: ["Late-night and early-morning journeys", "No tired driving after a long day", "Fare confirmed before the journey", "Subject to driver availability"],
   },
   {
-    slug: "airport-drop-and-pickup",
-    title: "Airport Drop & Pickup",
-    short: "We drive you to or from the airport in your own car — no parking fees, no tired driving.",
-    image: "/images/services/airport.jpg",
-    imageAlt: "Traveller hurrying through a bright airport terminal",
-    vehicle: "van",
+    slug: "personal-driver",
+    title: "Personal Driver Service",
+    short: "Need a driver for personal appointments, shopping, family visits, or other journeys? Contact us to discuss your requirements.",
+    image: "/images/gshc/driver-wheel.jpg",
+    imageAlt: "Driver's hand on the steering wheel of a car",
+    vehicle: "hybrid",
     intro: [
-      "Heading to Bandaranaike International Airport, or arriving after a long flight? Our driver can take you in your own vehicle, then return it home — or collect you on arrival.",
-      "Share your flight details when booking so we can plan the timing.",
+      "Need a driver for personal appointments, shopping, family visits, or other journeys? Contact us to discuss your requirements.",
+      "Our driver drives your own vehicle, so you can travel in comfort and focus on your day.",
     ],
     highlights: [
-      { title: "Your Vehicle", text: "Travel in comfort with your own car." },
-      { title: "Flight Timing", text: "Plan pickups around your flight." },
-      { title: "Car Returned", text: "We can bring the car back home." },
-      { title: "Late Arrivals", text: "Available around the clock." },
+      { title: "Appointments", text: "Get to your appointments stress-free." },
+      { title: "Shopping & Errands", text: "We drive while you shop." },
+      { title: "Family Visits", text: "Travel together in your own vehicle." },
+      { title: "Your Requirements", text: "Tell us what you need." },
     ],
-    benefits: ["No airport parking costs", "Drive home rested after a flight", "Family and luggage travel together", "Early-morning and late-night flights"],
+    benefits: ["Personal appointments", "Shopping trips", "Family visits", "Other journeys on request"],
+  },
+  {
+    slug: "vip-and-corporate",
+    title: "VIP and Corporate Driver Service",
+    short: "Driver arrangements for VIP customers, business professionals, corporate clients, and special occasions.",
+    image: "/images/gshc/black-car.jpg",
+    imageAlt: "Black luxury car in low light",
+    vehicle: "limo",
+    intro: [
+      "Driver arrangements for VIP customers, business professionals, corporate clients, and special occasions.",
+      "Our professional drivers drive your own vehicle with care, so you can arrive relaxed for business meetings, functions and special events.",
+    ],
+    highlights: [
+      { title: "VIP Customers", text: "Professional, discreet service." },
+      { title: "Corporate Clients", text: "Drivers for business needs." },
+      { title: "Special Occasions", text: "Arrive and leave in comfort." },
+      { title: "Professionalism", text: "One of our core values." },
+    ],
+    benefits: ["VIP customers", "Business professionals", "Corporate clients", "Special occasions"],
+  },
+  {
+    slug: "hotel-and-event",
+    title: "Hotel and Event Driver Service",
+    short: "Driver arrangements for hotels, restaurants, parties, and events, subject to availability.",
+    image: "/images/gshc/bar-night.jpg",
+    imageAlt: "Bartenders serving drinks in a busy bar",
+    vehicle: "suv",
+    intro: [
+      "Driver arrangements for hotels, restaurants, parties, and events, subject to availability.",
+      "Hotels, restaurants and event organisers can arrange drivers for their guests, so everyone can enjoy the occasion and still get home safely in their own vehicles.",
+    ],
+    highlights: [
+      { title: "Hotels", text: "Drivers for hotel guests." },
+      { title: "Restaurants", text: "Safe journeys after dinner." },
+      { title: "Parties & Events", text: "Enjoy the occasion." },
+      { title: "Plan Ahead", text: "Subject to driver availability." },
+    ],
+    benefits: ["Hotels", "Restaurants", "Parties", "Events"],
   },
 ];
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
+
+/** CLIENT COPY — "Why choose us?" */
+export const whyChooseUs = [
+  "Professional and responsible drivers",
+  "Your own vehicle, driven by our driver",
+  "Convenient phone and WhatsApp bookings",
+  "Available 24/7 for booking requests",
+  "Colombo and islandwide service arrangements",
+];
+
+/** CLIENT COPY — "How our service works" */
+export const howItWorks = [
+  { title: "Contact us", text: "Contact us by phone or WhatsApp." },
+  { title: "Share your trip", text: "Share your pickup location and destination." },
+  { title: "Confirm", text: "Confirm the fare and booking details." },
+  { title: "Meet your driver", text: "Our driver meets you at the agreed location." },
+  { title: "Home safely", text: "Our driver drives your vehicle to your destination." },
+];

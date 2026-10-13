@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BadgeCheck, Clock, Headphones, ShieldCheck } from "lucide-react";
-import { services } from "@/data/services";
+import { siteConfig } from "@/config/site";
+import { howItWorks, services } from "@/data/services";
 import { pageMeta } from "@/lib/seo";
 import { BreadcrumbBanner } from "@/components/ui/BreadcrumbBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -10,8 +11,9 @@ import { ButtonLink } from "@/components/ui/AnimatedButton";
 import { BookingSection } from "@/components/home/BookingSection";
 
 export const metadata = pageMeta({
-  title: "Our Services",
-  description: "Drink & drive service, designated drivers, party and wedding drivers, long trips and airport drops — in your own vehicle, 24/7.",
+  title: "Our Driver Services",
+  description:
+    "Drink and drive service, night driver service, personal driver service, VIP and corporate drivers, and hotel and event driver arrangements — professional drivers for your own vehicle in Colombo and islandwide.",
   path: "/services",
 });
 
@@ -23,16 +25,22 @@ export default function ServicesPage() {
       <BreadcrumbBanner
         title={
           <>
-            Driver services for <span>every occasion</span>
+            Professional drivers for <span>your journey</span>
           </>
         }
-        text="Your car, our professional driver — choose the service that suits your plans."
+        text="Designated driver services for customers who need a responsible driver to drive their own vehicle."
         crumbs={[{ label: "Our Services" }]}
         image="/images/gshc/bar-night.jpg"
       />
       <section className="section" style={{ paddingTop: 120 }} aria-labelledby="svc-title">
         <div className="container">
-          <SectionHeading align="center" sub="What we offer" id="svc-title" title="Our driver services" />
+          <SectionHeading
+            align="center"
+            sub="Our driver services"
+            id="svc-title"
+            title="Professional drivers for your journey"
+            desc={`${siteConfig.name} provides designated driver services for customers who need a responsible driver to drive their own vehicle.`}
+          />
           <div className="blog-grid" style={{ marginTop: 50 }} data-anim="stagger">
             {services.map((s) => (
               <div key={s.slug} data-anim-child>
@@ -103,6 +111,20 @@ export default function ServicesPage() {
             </div>
             <SideCTA />
           </aside>
+        </div>
+      </section>
+
+      <section className="section" style={{ paddingTop: 0 }} aria-labelledby="how-title">
+        <div className="container">
+          <SectionHeading align="center" sub="How it works" id="how-title" title="How our service works" desc={`Service areas: ${siteConfig.serviceAreaNote}`} />
+          <div className="steps steps--5" style={{ marginTop: 50 }} data-anim="stagger">
+            {howItWorks.map((s) => (
+              <div className="step" key={s.title} data-anim-child>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
       <BookingSection />

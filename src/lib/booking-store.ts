@@ -25,7 +25,6 @@ class DevelopmentBookingStore implements BookingStore {
       vehicle: booking.vehicle,
       date: booking.date,
       time: booking.time,
-      passengers: booking.passengers,
     });
   }
 }

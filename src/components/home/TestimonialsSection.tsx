@@ -1,6 +1,8 @@
 import { Clock, ShieldCheck, UserRoundCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ButtonLink } from "@/components/ui/AnimatedButton";
 import { TestimonialsSlider } from "./TestimonialsSlider";
 
 export const whyItems = [
@@ -10,7 +12,12 @@ export const whyItems = [
 ];
 
 /** Split section: testimonials (left, dotted map) + Why Choose Us (right, orange). */
-export function TestimonialsSection() {
+export async function TestimonialsSection() {
+  const google = await getGoogleReviews();
+  const live = google && google.reviews.length > 0 ? google : null;
+  const profileUrl = google?.profileUrl || siteConfig.google.profileUrl;
+  const linkStyle = { fontWeight: 600, color: "var(--dark)", textDecoration: "underline" } as const;
+
   return (
     <section className="split-sec" aria-label="Passenger reviews and why choose us">
       <div className="split-sec__dots" aria-hidden="true" />
@@ -19,10 +26,31 @@ export function TestimonialsSection() {
           <SectionHeading
             sub="Client Testimonials"
             title={<>What our customers say...</>}
-            desc={siteConfig.rating.show ? <><a href={siteConfig.rating.href} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600, color: "var(--dark)", textDecoration: "underline" }}>{siteConfig.rating.text} ({siteConfig.rating.detail})</a>. The reviews below are samples.</> : "What customers say about us."}
+            desc={
+              live ? (
+                <a href={profileUrl} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                  {live.rating ? `Rated ${live.rating.toFixed(1)} / 5 on Google` : "Reviews on Google"}
+                  {live.total ? ` (${live.total} reviews)` : ""}
+                </a>
+              ) : siteConfig.rating.show ? (
+                <>
+                  <a href={siteConfig.rating.href} target="_blank" rel="noopener noreferrer" style={linkStyle}>
+                    {siteConfig.rating.text} ({siteConfig.rating.detail})
+                  </a>
+                  . The reviews below are samples.
+                </>
+              ) : (
+                "What customers say about us."
+              )
+            }
           />
           <div data-anim="fade-up" data-anim-delay="200">
-            <TestimonialsSlider />
+            <TestimonialsSlider items={live?.reviews} />
+          </div>
+          <div className="testi-more" data-anim="fade-up">
+            <ButtonLink href={profileUrl} variant="dark" arrow aria-label="View more reviews on our Google profile (opens in a new tab)">
+              View more reviews on Google
+            </ButtonLink>
           </div>
         </div>
         <div className="split-sec__right">

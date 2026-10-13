@@ -4,10 +4,11 @@ import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AnimatePresence, motion } from "motion/react";
-import { Calendar, Car, Clock, Settings2, LoaderCircle, Mail, MapPin, MapPinned, MessageSquare, Phone, Tag, User, Users } from "lucide-react";
+import { Calendar, Car, Clock, LoaderCircle, MapPin, MapPinned, MessageCircle, MessageSquare, Phone, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { bookingSchema, isPickupInFuture, localDateString, serviceOptions, transmissionOptions, vehicleOptions, type BookingData, type BookingInput } from "@/lib/validations";
+import { services } from "@/data/services";
+import { bookingSchema, isPickupInFuture, localDateString, vehicleOptions, type BookingData, type BookingInput } from "@/lib/validations";
 import { buildBookingWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { WhatsAppIcon } from "@/components/ui/Icons";
@@ -23,7 +24,7 @@ interface BookingFormProps {
 
 type Status = { state: "idle" } | { state: "loading" } | { state: "success"; result: BookingResult } | { state: "error"; message: string };
 
-const { maxPassengers, minNoticeMinutes, enableWhatsApp } = siteConfig.booking;
+const { minNoticeMinutes, recommendedNoticeHours, enableWhatsApp } = siteConfig.booking;
 
 const noopSubscribe = () => () => {};
 
@@ -75,17 +76,14 @@ export function BookingForm({ tone = "dark", defaultVehicle = "any", defaultServ
     defaultValues: {
       name: "",
       phone: "",
-      email: "",
+      whatsapp: "",
       pickup: "",
       dropoff: "",
       date: "",
       time: "",
       vehicle: defaultVehicle,
       service: defaultService,
-      passengers: 1,
-      transmission: "automatic",
       notes: "",
-      contactPreference: "whatsapp",
       company: "",
     },
   });
@@ -96,7 +94,7 @@ export function BookingForm({ tone = "dark", defaultVehicle = "any", defaultServ
     const v = params.get("vehicle");
     const s = params.get("service");
     if (v && vehicleOptions.some((o) => o.value === v)) setValue("vehicle", v);
-    if (s && serviceOptions.some((o) => o.value === s)) setValue("service", s);
+    if (s && services.some((o) => o.slug === s)) setValue("service", s);
   }, [setValue]);
 
   const checkFuture = (data: BookingData) => {
@@ -137,8 +135,6 @@ export function BookingForm({ tone = "dark", defaultVehicle = "any", defaultServ
     window.open(buildBookingWhatsAppUrl(data), "_blank", "noopener,noreferrer");
   };
 
-  const fieldCls = cn("field", tone === "dark" && "field--dark");
-
   const a11y = (name: keyof BookingInput) => ({
     id: `${pid}-${name}`,
     "aria-invalid": errors[name] ? true : undefined,
@@ -163,23 +159,23 @@ export function BookingForm({ tone = "dark", defaultVehicle = "any", defaultServ
   return (
     <form className={cn("booking-form", tone === "dark" ? "booking-form--dark" : "booking-form--light")} onSubmit={handleSubmit(onSubmit)} noValidate aria-label="Driver booking request">
       <div className="booking-form__grid">
-        <Field pid={pid} tone={tone} error={errors.name?.message as string | undefined} name="name" icon={User} label="Your name">
-          <input type="text" placeholder="Your Name" autoComplete="name" {...register("name")} {...a11y("name")} />
+        <Field pid={pid} tone={tone} error={errors.name?.message as string | undefined} name="name" icon={User} label="Full name">
+          <input type="text" placeholder="Full Name" autoComplete="name" {...register("name")} {...a11y("name")} />
         </Field>
-        <Field pid={pid} tone={tone} error={errors.phone?.message as string | undefined} name="phone" icon={Phone} label="Phone number">
-          <input type="tel" placeholder="Phone" autoComplete="tel" inputMode="tel" {...register("phone")} {...a11y("phone")} />
+        <Field pid={pid} tone={tone} error={errors.phone?.message as string | undefined} name="phone" icon={Phone} label="Contact number">
+          <input type="tel" placeholder="Contact Number" autoComplete="tel" inputMode="tel" {...register("phone")} {...a11y("phone")} />
         </Field>
-        <Field pid={pid} tone={tone} error={errors.email?.message as string | undefined} name="email" icon={Mail} label="Email address (optional)">
-          <input type="email" placeholder="Email (optional)" autoComplete="email" {...register("email")} {...a11y("email")} />
+        <Field pid={pid} tone={tone} error={errors.whatsapp?.message as string | undefined} name="whatsapp" icon={MessageCircle} label="WhatsApp number (if different)">
+          <input type="tel" placeholder="WhatsApp Number" inputMode="tel" {...register("whatsapp")} {...a11y("whatsapp")} />
         </Field>
 
         <Field pid={pid} tone={tone} error={errors.pickup?.message as string | undefined} name="pickup" icon={MapPin} label="Pickup location">
-          <input type="text" placeholder="Pickup: venue, hotel or address" autoComplete="street-address" {...register("pickup")} {...a11y("pickup")} />
+          <input type="text" placeholder="Pickup Location" autoComplete="street-address" {...register("pickup")} {...a11y("pickup")} />
         </Field>
-        <Field pid={pid} tone={tone} error={errors.dropoff?.message as string | undefined} name="dropoff" icon={MapPinned} label="Drop-off location">
-          <input type="text" placeholder="Drop-off: where are you going?" {...register("dropoff")} {...a11y("dropoff")} />
+        <Field pid={pid} tone={tone} error={errors.dropoff?.message as string | undefined} name="dropoff" icon={MapPinned} label="Destination">
+          <input type="text" placeholder="Destination" {...register("dropoff")} {...a11y("dropoff")} />
         </Field>
-        <Field pid={pid} tone={tone} error={errors.vehicle?.message as string | undefined} name="vehicle" icon={Car} label="Your vehicle type">
+        <Field pid={pid} tone={tone} error={errors.vehicle?.message as string | undefined} name="vehicle" icon={Car} label="Vehicle type">
           <select {...register("vehicle")} {...a11y("vehicle")}>
             {vehicleOptions.map((o) => (
               <option key={o.value} value={o.value}>
@@ -189,53 +185,17 @@ export function BookingForm({ tone = "dark", defaultVehicle = "any", defaultServ
           </select>
         </Field>
 
-        <Field pid={pid} tone={tone} error={errors.date?.message as string | undefined} name="date" icon={Calendar} label="Pickup date">
+        <Field pid={pid} tone={tone} error={errors.date?.message as string | undefined} name="date" icon={Calendar} label="Booking date">
           <input type="date" min={minDate} {...register("date")} {...a11y("date")} />
         </Field>
-        <Field pid={pid} tone={tone} error={errors.time?.message as string | undefined} name="time" icon={Clock} label="Pickup time">
+        <Field pid={pid} tone={tone} error={errors.time?.message as string | undefined} name="time" icon={Clock} label="Preferred pickup time">
           <input type="time" {...register("time")} {...a11y("time")} />
         </Field>
-        <Field pid={pid} tone={tone} error={errors.passengers?.message as string | undefined} name="passengers" icon={Users} label="Number of people travelling">
-          <select {...register("passengers")} {...a11y("passengers")}>
-            {Array.from({ length: maxPassengers }, (_, i) => i + 1).map((n) => (
-              <option key={n} value={n}>
-                {n} {n === 1 ? "Person" : "People"} travelling
-              </option>
-            ))}
-          </select>
-        </Field>
-
-        <Field pid={pid} tone={tone} error={errors.transmission?.message as string | undefined} name="transmission" icon={Settings2} label="Transmission">
-          <select {...register("transmission")} {...a11y("transmission")}>
-            {transmissionOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <Field pid={pid} tone={tone} error={errors.service?.message as string | undefined} name="service" icon={Tag} label="Service">
-          <select {...register("service")} {...a11y("service")}>
-            {serviceOptions.map((o) => (
-              <option key={o.value} value={o.value}>
-                {o.label}
-              </option>
-            ))}
-          </select>
-        </Field>
-        <fieldset className={cn(fieldCls, "contact-pref")}>
-          <legend>Confirm via:</legend>
-          {(["phone", "email", "whatsapp"] as const).map((p) => (
-            <label key={p}>
-              <input type="radio" value={p} {...register("contactPreference")} />
-              {p === "whatsapp" ? "WhatsApp" : p[0].toUpperCase() + p.slice(1)}
-            </label>
-          ))}
-        </fieldset>
+        <p className="booking-form__hint">Please book at least {recommendedNoticeHours} hours in advance whenever possible.</p>
 
         <Field pid={pid} tone={tone} error={errors.notes?.message as string | undefined} name="notes" icon={MessageSquare} label="Additional requirements" className="booking-form__full">
           <textarea
-            placeholder="Anything else? (car make & model, extra stops, return trip…)"
+            placeholder="Additional Requirements (vehicle make & model, manual or automatic, extra stops…)"
             rows={3}
             {...register("notes")}
             {...a11y("notes")}
@@ -263,7 +223,7 @@ export function BookingForm({ tone = "dark", defaultVehicle = "any", defaultServ
         )}
       </div>
       <p className="booking-form__note">
-        Submitting sends a booking <strong>request</strong>. Your driver is confirmed only when our team contacts you with availability and the cost.
+        Submitting sends a booking <strong>request</strong>. Your booking will be confirmed only after our team verifies the driver&rsquo;s availability and the agreed-upon fare.
       </p>
 
       <AnimatePresence>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PhoneCall } from "lucide-react";
-import { siteConfig, fullAddress } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { usefulLinks } from "@/data/navigation";
 import { services } from "@/data/services";
 import { telHref } from "@/lib/utils";
@@ -19,7 +19,9 @@ export function Footer() {
           <div className="container footer-top__wrap">
             <div className="footer-top__left">
               <Logo variant="light" />
-              <p className="footer-top__text">{siteConfig.description}</p>
+              <p className="footer-top__text">
+                Don&rsquo;t drink and drive. Call or WhatsApp us today to arrange your journey. {siteConfig.name} – {siteConfig.motto}
+              </p>
             </div>
             <div className="footer-top__right">
               <div className="footer-call">
@@ -69,17 +71,19 @@ export function Footer() {
           </section>
           <section aria-labelledby="fw-office">
             <h2 className="widget-title" id="fw-office">
-              Head Office
+              Our Locations
             </h2>
             <ul className="info-list">
+              {siteConfig.locations.map((l) => (
+                <li key={l.label}>
+                  <div className="info-list__label">{l.label}:</div>
+                  <address className="info-list__text" style={{ fontStyle: "normal" }}>
+                    {l.address}
+                  </address>
+                </li>
+              ))}
               <li>
-                <div className="info-list__label">Location:</div>
-                <address className="info-list__text" style={{ fontStyle: "normal" }}>
-                  {fullAddress}
-                </address>
-              </li>
-              <li>
-                <div className="info-list__label">Join Us:</div>
+                <div className="info-list__label">Email:</div>
                 <div className="info-list__text">
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                 </div>
@@ -104,7 +108,7 @@ export function Footer() {
       <div className="copyright">
         <div className="container copyright__inner">
           <p>
-            © Copyright {year} {siteConfig.name}. All Rights Reserved.
+            © Copyright {year} {siteConfig.name}. All Rights Reserved. · {siteConfig.registration.br}
           </p>
           <ul className="copyright__links">
             <li>

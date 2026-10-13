@@ -32,7 +32,7 @@ export default function TermsPage() {
             </p>
             <h2>3. Your responsibilities</h2>
             <ul>
-              <li>Provide accurate pickup details, contact information and vehicle details (make, model and transmission).</li>
+              <li>Provide accurate pickup details, contact information and vehicle details (vehicle type, make, model and transmission).</li>
               <li>Ensure your vehicle is roadworthy, legally registered and insured.</li>
               <li>Be ready at the agreed pickup time and location.</li>
               <li>Wear seat belts and follow the driver&rsquo;s reasonable safety instructions.</li>

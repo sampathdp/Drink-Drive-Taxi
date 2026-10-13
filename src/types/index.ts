@@ -38,6 +38,11 @@ export interface Testimonial {
   role: string;
   quote: string;
   rating?: number;
+  /** Reviewer photo (Google reviews) */
+  avatar?: string;
+  /** Reviewer profile link (Google reviews) */
+  authorUrl?: string;
+  source?: "google" | "sample";
 }
 
 export interface NavItem {
@@ -51,16 +56,14 @@ export type BookingStatus = "pending" | "confirmed" | "cancelled" | "completed";
 export interface Booking {
   id: string;
   name: string;
-  email: string;
   phone: string;
+  whatsapp?: string;
   pickup: string;
   dropoff: string;
   date: string; // YYYY-MM-DD
   time: string; // HH:mm
   vehicle: string;
-  transmission: string;
   service?: string;
-  passengers: number;
   notes?: string;
   status: BookingStatus;
   createdAt: string; // ISO

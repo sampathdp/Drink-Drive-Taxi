@@ -17,7 +17,7 @@ export function ServicesSection() {
         <SectionHeading
           align="center"
           tone="light"
-          sub="What we offer"
+          sub="Our services"
           id="services-title"
           title={
             <>
@@ -27,8 +27,8 @@ export function ServicesSection() {
           }
           desc={
             <>
-              From nights out to weddings and long trips — a professional driver <br />
-              takes the wheel of your own vehicle and gets you home safely.
+              Drink and drive, night, personal, VIP and corporate, hotel and event driver services — <br />
+              a responsible driver drives your own vehicle to your destination.
             </>
           }
         />

@@ -27,7 +27,7 @@ export default function PrivacyPage() {
             </p>
             <h2>2. Information we collect</h2>
             <ul>
-              <li>Booking details: your name, phone number, email, pickup and drop-off locations, date, time, vehicle type, number of people and notes.</li>
+              <li>Booking details: your full name, contact number, WhatsApp number, pickup location, destination, booking date, preferred pickup time, vehicle type and additional requirements.</li>
               <li>Messages you send through our contact form, email, phone or WhatsApp.</li>
               <li>Basic technical data (such as browser type) collected by our hosting provider for security and performance.</li>
             </ul>

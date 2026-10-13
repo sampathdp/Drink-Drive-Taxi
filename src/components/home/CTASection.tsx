@@ -11,10 +11,10 @@ export function CTASection() {
       <div className="container cta-sec__grid">
         <div data-anim="fade-up">
           <h2 className="cta-sec__title" id="cta-title">
-            Had a drink? <span>Don&rsquo;t drive!</span>
-            <br /> We&rsquo;ll drive you home.
+            Need a driver? <span>Don&rsquo;t drink and drive.</span>
+            <br /> Book a responsible driver.
           </h2>
-          <p className="cta-sec__desc">Available 24/7 in Galle, Colombo and islandwide. One call or WhatsApp message and a professional driver is on the way.</p>
+          <p className="cta-sec__desc">Call or WhatsApp us today to arrange your journey. Colombo and islandwide service arrangements, subject to driver availability.</p>
           <div className="cta-sec__actions">
             <div className="cta-call">
               <div className="cta-call__icon">

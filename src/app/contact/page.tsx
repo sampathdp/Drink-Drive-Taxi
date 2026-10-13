@@ -1,5 +1,5 @@
 import { Mail, MapPin, PhoneCall } from "lucide-react";
-import { siteConfig, fullAddress } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { pageMeta } from "@/lib/seo";
 import { telHref } from "@/lib/utils";
 import { BreadcrumbBanner } from "@/components/ui/BreadcrumbBanner";
@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/AnimatedButton";
 
 export const metadata = pageMeta({
   title: "Contact Us",
-  description: `Call, email or message ${siteConfig.name}. Find our office address, opening hours and service areas.`,
+  description: `Call or WhatsApp ${siteConfig.name} to hire a driver in Colombo or islandwide. Head office in Galle, Colombo service location in Borella.`,
   path: "/contact",
 });
 
@@ -52,8 +52,12 @@ export default function ContactPage() {
               <MapPin size={28} aria-hidden="true" />
             </div>
             <div>
-              <h2 style={{ fontSize: 20, margin: "0 0 6px" }}>Based In</h2>
-              <p>{fullAddress}</p>
+              <h2 style={{ fontSize: 20, margin: "0 0 6px" }}>Our Locations</h2>
+              {siteConfig.locations.map((l) => (
+                <p key={l.label} style={{ margin: "0 0 6px" }}>
+                  <strong>{l.label}:</strong> {l.address}
+                </p>
+              ))}
             </div>
           </div>
         </div>
@@ -68,7 +72,7 @@ export default function ContactPage() {
           </div>
           <div className="area-panel" data-anim="fade-right">
             <h2>Service areas</h2>
-            <p>Based in Galle and serving Colombo and islandwide. Travelling further? Ask us.</p>
+            <p>{siteConfig.serviceAreaNote}</p>
             <ul className="area-list">
               {siteConfig.serviceAreas.map((a) => (
                 <li key={a}>{a}</li>

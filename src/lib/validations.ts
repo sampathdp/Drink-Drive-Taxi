@@ -3,23 +3,12 @@ import { siteConfig } from "@/config/site";
 import { vehicles } from "@/data/vehicles";
 import { services } from "@/data/services";
 
-const { maxPassengers, maxDaysAhead } = siteConfig.booking;
+const { maxDaysAhead } = siteConfig.booking;
 
 export const vehicleOptions = [
-  { value: "any", label: "Your vehicle type" },
+  { value: "any", label: "Vehicle Type" },
   ...vehicles.map((v) => ({ value: v.slug, label: v.name })),
 ] as const;
-
-export const transmissionOptions = [
-  { value: "automatic", label: "Automatic" },
-  { value: "manual", label: "Manual" },
-  { value: "not-sure", label: "Not sure" },
-] as const;
-
-export const serviceOptions = [
-  { value: "", label: "Service (optional)" },
-  ...services.map((s) => ({ value: s.slug, label: s.title })),
-];
 
 const vehicleValues = vehicleOptions.map((v) => v.value) as [string, ...string[]];
 const serviceValues = ["", ...services.map((s) => s.slug)] as [string, ...string[]];
@@ -42,34 +31,27 @@ export function localDateString(d = new Date()) {
 export const bookingSchema = z
   .object({
     name: z.string().trim().min(2, "Please enter your full name.").max(80, "Name is too long."),
-    phone: z.string().trim().regex(phoneRegex, "Please enter a valid phone number."),
-    email: z
+    phone: z.string().trim().regex(phoneRegex, "Please enter a valid contact number."),
+    whatsapp: z
       .string()
       .trim()
-      .max(120)
       .optional()
       .default("")
-      .refine((v) => !v || z.string().email().safeParse(v).success, "Please enter a valid email address."),
-    pickup: z.string().trim().min(3, "Please enter where we should meet you.").max(160),
-    dropoff: z.string().trim().min(3, "Please enter a drop-off location.").max(160),
-    date: z.string().regex(dateRegex, "Please choose a pickup date."),
-    time: z.string().regex(timeRegex, "Please choose a pickup time."),
+      .refine((v) => !v || phoneRegex.test(v), "Please enter a valid WhatsApp number."),
+    pickup: z.string().trim().min(3, "Please enter your pickup location.").max(160),
+    dropoff: z.string().trim().min(3, "Please enter your destination.").max(160),
+    date: z.string().regex(dateRegex, "Please choose a booking date."),
+    time: z.string().regex(timeRegex, "Please choose a preferred pickup time."),
     vehicle: z.enum(vehicleValues, { errorMap: () => ({ message: "Please choose your vehicle type." }) }),
-    transmission: z.enum(["automatic", "manual", "not-sure"], { errorMap: () => ({ message: "Please choose the transmission." }) }),
+    /** Pre-filled from ?service= on the booking page; not shown as a field */
     service: z.enum(serviceValues).optional().default(""),
-    passengers: z.coerce
-      .number({ invalid_type_error: "Select passengers." })
-      .int()
-      .min(1, "At least 1 person.")
-      .max(maxPassengers, `Maximum ${maxPassengers} passengers per booking.`),
-    notes: z.string().trim().max(1000, "Please keep notes under 1000 characters.").optional().default(""),
-    contactPreference: z.enum(["phone", "email", "whatsapp"]).default("whatsapp"),
+    notes: z.string().trim().max(1000, "Please keep additional requirements under 1000 characters.").optional().default(""),
     /** Honeypot — must stay empty */
     company: z.string().max(0).optional().default(""),
   })
   .superRefine((val, ctx) => {
     if (val.pickup && val.dropoff && val.pickup.toLowerCase() === val.dropoff.toLowerCase()) {
-      ctx.addIssue({ code: "custom", path: ["dropoff"], message: "Drop-off must differ from pickup." });
+      ctx.addIssue({ code: "custom", path: ["dropoff"], message: "Destination must differ from pickup location." });
     }
     if (dateRegex.test(val.date)) {
       const picked = Date.parse(val.date + "T00:00:00Z");

@@ -8,8 +8,9 @@ import { BookingForm } from "@/components/booking/BookingForm";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 export const metadata = pageMeta({
-  title: "Book a Driver",
-  description: "Book a drink & drive or designated driver online, by phone or WhatsApp. Our team confirms availability and the cost.",
+  title: "Book Your Driver",
+  description:
+    "Book a drink and drive driver online, by phone or WhatsApp. Safe, convenient and professional driver service in Colombo and islandwide — hire a driver to take you and your vehicle home.",
   path: "/booking",
 });
 
@@ -20,10 +21,10 @@ export default function BookingPage() {
       <BreadcrumbBanner
         title={
           <>
-            Book your <span>driver online</span>
+            Book your <span>driver</span>
           </>
         }
-        text="Send your details and we will confirm your driver."
+        text="Safe, convenient and professional driver service."
         crumbs={[{ label: "Booking Form" }]}
         image="/images/gshc/steering-dark.jpg"
       />
@@ -31,10 +32,10 @@ export default function BookingPage() {
         <div className="container detail-layout">
           <div>
             <SectionHeading
-              sub="Online Booking"
+              sub="Booking Form"
               id="bf-title"
-              title="Book your driver now!"
-              desc="Tell us where you are, where you are going and what you drive. Nothing is charged online. For a driver right now, call or WhatsApp us."
+              title="Book your driver today!"
+              desc="Need a driver to take you and your vehicle home? Complete the booking form below or contact us directly by phone or WhatsApp."
             />
             <BookingForm tone="light" idPrefix="booking-page" />
           </div>
@@ -72,12 +73,16 @@ export default function BookingPage() {
               )}
             </div>
             <div className="side-widget">
-              <h2 className="widget-title">Good to know</h2>
+              <h2 className="widget-title">Booking instructions</h2>
               <ul className="info-list" style={{ margin: 0, color: "var(--grey)" }}>
-                <li>Your booking is confirmed only when we contact you.</li>
-                <li>Have your car keys ready for the driver.</li>
-                <li>Share a WhatsApp location pin for faster pickups.</li>
+                <li>Please provide accurate pickup and destination details.</li>
+                <li>Request your booking at least {siteConfig.booking.recommendedNoticeHours} hours in advance whenever possible.</li>
+                <li>Your booking will be confirmed only after our team verifies the driver&rsquo;s availability and the agreed-upon fare.</li>
               </ul>
+            </div>
+            <div className="side-widget">
+              <h2 className="widget-title">Service areas</h2>
+              <p style={{ margin: 0, color: "var(--grey)" }}>{siteConfig.serviceAreaNote}</p>
             </div>
           </aside>
         </div>

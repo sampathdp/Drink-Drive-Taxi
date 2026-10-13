@@ -1,23 +1,44 @@
 /**
  * Central business configuration — Go Safe Home Drivers (Drink and drive GSHC).
  *
- * Details marked VERIFIED were taken from the business's public Facebook page
- * (facebook.com/p/Drink-and-drive-GSHC-100064494590314) on 12 Oct 2026.
+ * Details marked CLIENT COPY come from the website copy supplied by the client
+ * on 13 Oct 2026. Details marked VERIFIED were taken from the business's public
+ * Facebook page (facebook.com/p/Drink-and-drive-GSHC-100064494590314) on 12 Oct 2026.
  * Values marked TODO are still unknown — confirm them with the client.
  */
 
 export const siteConfig = {
-  /** VERIFIED — brand name used on the logo */
+  /** CLIENT COPY — brand name used on the logo */
   name: "Go Safe Home Drivers",
   /** Short form used in headings ("Why ride with …?") */
   shortName: "Go Safe Home",
   /** VERIFIED — Facebook page name / trading name */
   tradingName: "Drink and drive GSHC",
-  /** VERIFIED — cover image slogan */
-  tagline: "Your safety, our responsibility.",
-  /** VERIFIED — paraphrased from the Facebook intro */
+  /** CLIENT COPY — site slogan */
+  tagline: "Your Journey, Our Responsibility.",
+  /** CLIENT COPY — secondary slogan */
+  motto: "Your Safety Is Our Priority.",
+  /** CLIENT COPY — home page intro */
   description:
-    "Professional drink & drive and designated driver service in Sri Lanka. Safe, reliable and experienced drivers available 24/7 — we drive you home safely in your own vehicle. Based in Galle, serving Colombo and islandwide.",
+    "Professional designated driver service in Sri Lanka. Enjoy your night out without worrying about driving home — our driver drives your own vehicle safely to your destination. Phone and WhatsApp bookings 24/7, Colombo and islandwide.",
+  /** CLIENT COPY — target SEO keywords */
+  keywords: [
+    "Drink and Drive",
+    "Drink and Drive Service",
+    "Professional Driver Service",
+    "Safe Driver Service",
+    "Night Driver Service",
+    "Driver Service Colombo",
+    "Hire a Driver in Colombo",
+    "Designated Driver Sri Lanka",
+    "Driver Service Sri Lanka",
+    "Drink and Drive Colombo",
+  ],
+  /** CLIENT COPY — business registration details (About Us page and footer) */
+  registration: {
+    br: "BR 26072001",
+    tin: "244580750",
+  },
   /** Absolute production URL — used for canonical links, sitemap and Open Graph */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   locale: "en_LK",
@@ -34,7 +55,7 @@ export const siteConfig = {
     useWordmarkInHeader: true,
   },
 
-  announcement: "Don't drink and drive — enjoy your night, we'll drive you home in your own car. Available 24/7.",
+  announcement: "Drink and drive? We'll drive you home safely! Phone & WhatsApp bookings available 24/7.",
 
   contact: {
     /** VERIFIED — hotline / WhatsApp from the Facebook cover & intro */
@@ -43,10 +64,10 @@ export const siteConfig = {
     phoneHref: "+94783339188",
     /** VERIFIED — cover says "Hotline / WhatsApp". International format without "+" */
     whatsapp: "94783339188",
-    /** TODO — no email published on Facebook. Placeholder (reserved domain). */
+    /** TODO — no email supplied yet. Placeholder (reserved domain). */
     email: "info@example.com",
+    /** CLIENT COPY — head office */
     address: {
-      /** TODO — street address not published; Facebook lists the page under Galle */
       street: "",
       city: "Galle",
       region: "Southern Province",
@@ -59,21 +80,28 @@ export const siteConfig = {
     mapEmbedUrl: "",
   },
 
-  /** VERIFIED — Facebook shows "Always open" */
+  /** CLIENT COPY — office locations */
+  locations: [
+    { label: "Head Office", address: "Galle, Sri Lanka" },
+    { label: "Colombo Service Location", address: "Leslie Ranagala Mawatha, Borella, Colombo" },
+  ],
+
+  /** CLIENT COPY — "Available 24/7 for booking requests" */
   hours: [
-    { label: "Every day", value: "Open 24 hours" },
-    { label: "Weekends & holidays", value: "Open 24 hours" },
-    { label: "Late-night pickups", value: "Available" },
+    { label: "Booking requests", value: "24 hours, 7 days" },
+    { label: "Phone & WhatsApp", value: "Available 24/7" },
+    { label: "Drivers", value: "Subject to availability" },
   ],
   openingHoursSpec: "Mo-Su 00:00-23:59",
 
   social: [
     { label: "Facebook", href: "https://www.facebook.com/p/Drink-and-drive-GSHC-100064494590314/" },
-    // TODO — add TikTok / Instagram handles once confirmed by the client.
+    // TODO — client also lists TikTok, Instagram and Google Business Profile; add the URLs once supplied.
   ],
 
-  /** VERIFIED — "Serving Colombo & islandwide"; page is listed under Galle */
-  serviceAreas: ["Galle", "Colombo", "Southern Province", "Islandwide on request"],
+  /** CLIENT COPY — service areas */
+  serviceAreas: ["Colombo", "Galle", "Islandwide"],
+  serviceAreaNote: "Colombo and islandwide service arrangements, subject to driver availability.",
 
   /** Facebook rating snapshot (12 Oct 2026). Update or remove if it changes. */
   rating: {
@@ -81,6 +109,16 @@ export const siteConfig = {
     text: "100% recommend on Facebook",
     detail: "8 reviews",
     href: "https://www.facebook.com/p/Drink-and-drive-GSHC-100064494590314/",
+  },
+
+  /**
+   * VERIFIED — Google Business Profile "Drink and Drive - Go Safe Home Drivers"
+   * (knowledge graph id /g/11nq06wdcn). Reviews are fetched in src/lib/google-reviews.ts.
+   */
+  google: {
+    profileUrl: "https://www.google.com/search?kgmid=/g/11nq06wdcn&q=Drink+and+Drive+-+Go+Safe+Home+Drivers",
+    /** Used to look up the Place ID when GOOGLE_PLACE_ID is not set */
+    searchQuery: "Drink and Drive - Go Safe Home Drivers",
   },
 
   founder: {
@@ -99,26 +137,26 @@ export const siteConfig = {
     slides: [
       {
         eyebrow: "Don't drink and drive!",
-        title: ["Enjoy your night.", "We'll drive you home!"],
-        text: ["A professional driver takes you and your car home safely —", "24 hours a day, 7 days a week."],
+        title: ["Drink and drive?", "We'll drive you home!"],
+        text: ["Enjoy your night out without worrying about driving home —", "our driver drives your own vehicle to your destination."],
         cta: { label: "Book a Driver", href: "/booking" },
         image: "/images/gshc/night-city-drive.jpg",
         vehicle: "executive",
         livery: "black",
       },
       {
-        eyebrow: "Your safety, our responsibility!",
-        title: ["Your car. Our driver.", "Home safe tonight."],
-        text: ["Experienced, trusted drivers for parties, weddings,", "dinners and late nights out."],
-        cta: { label: "How It Works", href: "/about" },
+        eyebrow: "Your safety is our priority!",
+        title: ["Your own vehicle.", "Driven by our driver."],
+        text: ["Professional and responsible drivers for nights out,", "events, hotels and corporate clients."],
+        cta: { label: "Our Services", href: "/services" },
         image: "/images/hero/slide-2.jpg",
         vehicle: "suv",
         livery: "white",
       },
       {
-        eyebrow: "Galle · Colombo · Islandwide",
-        title: ["Professional drivers", "whenever you need one!"],
-        text: ["Airport runs, long trips and events —", "we drive your vehicle so you can relax."],
+        eyebrow: "Colombo · Islandwide",
+        title: ["Need a driver?", "Call or WhatsApp us 24/7!"],
+        text: ["Convenient phone and WhatsApp bookings —", "Colombo and islandwide service arrangements."],
         cta: { label: "Call 078 333 9188", href: "tel:+94783339188" },
         image: "/images/gshc/dusk-highway.jpg",
         vehicle: "sedan",
@@ -128,9 +166,13 @@ export const siteConfig = {
   },
 
   booking: {
-    maxPassengers: 8,
-    /** Minimum notice (minutes) before pickup for online requests */
+    /**
+     * Minimum notice (minutes) enforced for online requests. The client asks for
+     * two hours "whenever possible", so that is shown as advice, not enforced.
+     */
     minNoticeMinutes: 30,
+    /** CLIENT COPY — recommended notice shown to customers */
+    recommendedNoticeHours: 2,
     maxDaysAhead: 180,
     enableWhatsApp: true,
   },

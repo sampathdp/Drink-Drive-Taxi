@@ -9,7 +9,8 @@ import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/home/CTASection";
 
 export const metadata: Metadata = {
-  title: { absolute: `${siteConfig.name} | Drink & Drive Designated Driver Service in Galle, Sri Lanka` },
+  title: { absolute: `${siteConfig.name} | Drink and Drive Service Colombo – Designated Driver Sri Lanka` },
+  description: siteConfig.description,
   alternates: { canonical: "/" },
 };
 
