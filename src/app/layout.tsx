@@ -3,7 +3,7 @@ import { Allura, DM_Sans, Space_Grotesk } from "next/font/google";
 import "swiper/css";
 import "swiper/css/effect-fade";
 import "./globals.css";
-import { siteConfig, fullAddress } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Cursor, Preloader, ScrollToTop, WhatsAppButton } from "@/components/ui/ClientChrome";
@@ -49,10 +49,12 @@ export const viewport: Viewport = {
 
 function LocalBusinessJsonLd() {
   if (!siteConfig.structuredData.enabled) return null;
-  const a = siteConfig.contact.address;
+  const { countryCode } = siteConfig.contact.address;
   const data = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "TaxiService"],
+    "@id": `${siteConfig.url}/#business`,
+    serviceType: "Drink and drive / designated driver service",
     alternateName: siteConfig.tradingName,
     slogan: siteConfig.tagline,
     image: `${siteConfig.url}${siteConfig.logo.src}`,
@@ -61,15 +63,19 @@ function LocalBusinessJsonLd() {
     url: siteConfig.url,
     telephone: siteConfig.contact.phoneHref,
     email: siteConfig.contact.email,
-    address: { "@type": "PostalAddress", ...(a.street ? { streetAddress: a.street } : {}), addressLocality: a.city, addressRegion: a.region, addressCountry: a.countryCode },
-    areaServed: siteConfig.serviceAreas,
+    address: [
+      { "@type": "PostalAddress", addressLocality: "Galle", addressRegion: "Southern Province", addressCountry: countryCode },
+      { "@type": "PostalAddress", streetAddress: "Leslie Ranagala Mawatha, Borella", addressLocality: "Colombo", addressRegion: "Western Province", addressCountry: countryCode },
+    ],
+    areaServed: [...siteConfig.serviceAreaGroups.flatMap((g) => g.areas), "Galle"]
+      .map((name) => ({ "@type": "Place", name }))
+      .concat({ "@type": "Country", name: "Sri Lanka" }),
     openingHours: siteConfig.openingHoursSpec,
     description: siteConfig.description,
-    location: fullAddress,
     taxID: siteConfig.registration.tin,
     knowsAbout: siteConfig.keywords,
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

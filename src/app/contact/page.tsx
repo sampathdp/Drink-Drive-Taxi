@@ -4,6 +4,7 @@ import { pageMeta } from "@/lib/seo";
 import { telHref } from "@/lib/utils";
 import { BreadcrumbBanner } from "@/components/ui/BreadcrumbBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ServiceAreas } from "@/components/ui/ServiceAreas";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ButtonLink } from "@/components/ui/AnimatedButton";
 
@@ -92,6 +93,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+      <ServiceAreas />
     </>
   );
 }

@@ -102,72 +102,60 @@ export function HeroSlider() {
           play(sw);
         }}
       >
-        {slides.map((s, i) => (
-          <SwiperSlide key={i}>
-            <div className="hero-slide" aria-label={`${i + 1} of ${slides.length}`}>
-              <div className="hero-slide__bg">
-                <Image src={s.image} alt="" fill priority={i === 0} sizes="100vw" quality={70} />
-              </div>
-              <div className="hero-slide__overlay" />
-
-              <div className="hero-car" aria-hidden="true">
-                <div className="hero-car__shape">
-                  <span className="hero-car__bar hero-car__bar--1" />
-                  <span className="hero-car__bar hero-car__bar--2" />
-                  <span className="hero-car__bar hero-car__bar--3" />
+        {slides.map((s, i) => {
+          // One <h1> per page: only the first slide gets it.
+          const Title = i === 0 ? "h1" : "h2";
+          return (
+            <SwiperSlide key={i}>
+              <div className="hero-slide" aria-label={`${i + 1} of ${slides.length}`}>
+                <div className="hero-slide__bg">
+                  <Image src={s.image} alt="" fill priority={i === 0} sizes="100vw" quality={70} />
                 </div>
-                <div className="hero-car__vehicle">
-                  {siteConfig.hero.carImage ? (
-                    <Image src={siteConfig.hero.carImage} alt="" width={820} height={420} priority={i === 0} />
-                  ) : (
-                    <VehicleIllustration shape={s.vehicle as VehicleShape} livery={s.livery as VehicleLivery} />
-                  )}
-                </div>
-              </div>
+                <div className="hero-slide__overlay" />
 
-              <div className="container hero-slide__content-wrap">
-                <div className="hero-slide__content">
-                  <Caption className="hero-cap--sub">{s.eyebrow}</Caption>
-                  {i === 0 ? (
-                    <h1 className="hero-cap hero-cap--title">
-                      {s.title.map((line) => (
-                        <span className="hero-cap__mask" key={line}>
-                          <span className="hero-cap__inner">{line}</span>
-                        </span>
-                      ))}
-                    </h1>
-                  ) : (
-                    <h2 className="hero-cap hero-cap--title">
-                      {s.title.map((line) => (
-                        <span className="hero-cap__mask" key={line}>
-                          <span className="hero-cap__inner">{line}</span>
-                        </span>
-                      ))}
-                    </h2>
-                  )}
-                  <div className="hero-cap hero-cap--desc">
-                    <span className="hero-cap__mask">
-                      <span className="hero-cap__inner">
-                        {s.text[0]}
-                        <br />
-                        {s.text[1]}
-                      </span>
-                    </span>
+                <div className="hero-car" aria-hidden="true">
+                  <div className="hero-car__shape">
+                    <span className="hero-car__bar hero-car__bar--1" />
+                    <span className="hero-car__bar hero-car__bar--2" />
+                    <span className="hero-car__bar hero-car__bar--3" />
                   </div>
-                  <div className="hero-cap hero-cap--btn">
-                    <span className="hero-cap__mask">
-                      <span className="hero-cap__inner">
-                        <ButtonLink href={s.cta.href} className="hero-btn">
-                          {s.cta.label}
-                        </ButtonLink>
+                  <div className="hero-car__vehicle">
+                    {siteConfig.hero.carImage ? (
+                      <Image src={siteConfig.hero.carImage} alt="" width={820} height={420} priority={i === 0} />
+                    ) : (
+                      <VehicleIllustration shape={s.vehicle as VehicleShape} livery={s.livery as VehicleLivery} />
+                    )}
+                  </div>
+                </div>
+
+                <div className="container hero-slide__content-wrap">
+                  <div className="hero-slide__content">
+                    <Caption className="hero-cap--sub">{s.eyebrow}</Caption>
+                    <Title className="hero-cap hero-cap--title">
+                      <span className="hero-cap__mask">
+                        <span className="hero-cap__inner">{s.title}</span>
                       </span>
-                    </span>
+                    </Title>
+                    <div className="hero-cap hero-cap--desc">
+                      <span className="hero-cap__mask">
+                        <span className="hero-cap__inner">{s.text}</span>
+                      </span>
+                    </div>
+                    <div className="hero-cap hero-cap--btn">
+                      <span className="hero-cap__mask">
+                        <span className="hero-cap__inner">
+                          <ButtonLink href={s.cta.href} className="hero-btn">
+                            {s.cta.label}
+                          </ButtonLink>
+                        </span>
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </SwiperSlide>
-        ))}
+            </SwiperSlide>
+          );
+        })}
       </Swiper>
 
       <div className="hero-nav">

@@ -70,8 +70,8 @@
   white-space: nowrap;
 }
 .hero-cap--title {
-  font-size: 56px;
-  line-height: 60px;
+  font-size: 48px;
+  line-height: 56px;
   font-weight: 700;
   letter-spacing: -1px;
   margin: 0;
@@ -79,7 +79,6 @@
 }
 .hero-cap--title .hero-cap__mask {
   display: block;
-  white-space: nowrap;
 }
 .hero-cap--desc {
   font-family: var(--font-secondary);
@@ -91,6 +90,12 @@
 }
 .hero-cap--desc .hero-cap__mask {
   display: block;
+}
+/* Keep the description clear of the car artwork (hidden at 992px and below) */
+@media (min-width: 993px) {
+  .hero-cap--desc {
+    max-width: min(560px, 45vw);
+  }
 }
 .hero-cap--btn {
   margin-top: 30px;
@@ -168,8 +173,8 @@
 }
 @media (max-width: 1280px) {
   .hero-cap--title {
-    font-size: 50px;
-    line-height: 56px;
+    font-size: 44px;
+    line-height: 52px;
   }
 }
 
@@ -250,17 +255,15 @@
     display: none;
   }
   .hero__swiper {
-    height: 560px;
+    height: 640px;
   }
   .hero-cap--title {
-    font-size: 38px;
-    line-height: 44px;
+    font-size: 32px;
+    line-height: 40px;
   }
-  .hero-cap--title .hero-cap__mask {
-    white-space: normal;
-  }
-  .hero-cap--desc br {
-    display: none;
+  .hero-cap--desc {
+    font-size: 16px;
+    line-height: 24px;
   }
   .hero-cap--sub {
     font-size: 16px;
@@ -302,8 +305,8 @@
 }
 @media (max-width: 400px) {
   .hero-cap--title {
-    font-size: 32px;
-    line-height: 38px;
+    font-size: 28px;
+    line-height: 36px;
   }
 }
 

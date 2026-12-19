@@ -16,10 +16,6 @@ export default function PrivacyPage() {
       <section className="section" style={{ paddingTop: 120 }}>
         <div className="container">
           <article className="prose legal">
-            <p className="legal-note">
-              Template content. This policy must be reviewed and adapted by the business (and a legal adviser) to reflect actual data practices and
-              the laws that apply in its jurisdiction before the site goes live.
-            </p>
             <h2>1. Who we are</h2>
             <p>
               {name} (&ldquo;we&rdquo;, &ldquo;us&rdquo;) provides drink &amp; drive and designated driver services. We are based in {fullAddress}. You can
@@ -41,7 +37,8 @@ export default function PrivacyPage() {
             <h2>4. Sharing your information</h2>
             <p>
               We share booking details only with the driver assigned to your journey and with service providers that help us operate (for example
-              hosting, email or messaging providers). We do not sell your personal information.
+              hosting, email or messaging providers). We also use Google Analytics and Google Ads, which receive usage data through
+              cookies (see section 7). We do not sell your personal information.
             </p>
             <h2>5. How long we keep it</h2>
             <p>We keep booking records only as long as needed for the purposes above and to meet legal requirements.</p>
@@ -51,7 +48,35 @@ export default function PrivacyPage() {
               uses. To make a request, contact us at {contact.email}.
             </p>
             <h2>7. Cookies</h2>
-            <p>This website does not use advertising or tracking cookies. If analytics are added in future, this policy will be updated.</p>
+            <p>
+              Cookies are small text files stored on your device. This website uses cookies and similar technologies, including those provided by Google:
+            </p>
+            <ul>
+              <li>
+                <strong>Google Analytics</strong> cookies, to understand how visitors use the website (for example pages viewed, approximate location
+                and device type) so that we can improve it.
+              </li>
+              <li>
+                <strong>Google Ads</strong> cookies, to measure how our advertisements perform (such as calls, WhatsApp messages and booking requests
+                after an ad click) and to show our ads to people who have previously visited this website.
+              </li>
+            </ul>
+            <p>
+              Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this and other websites. You can turn off
+              personalised advertising in{" "}
+              <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">
+                Google Ads Settings
+              </a>
+              , opt out of Google Analytics with the{" "}
+              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+                Google Analytics opt-out add-on
+              </a>
+              , and block or delete cookies in your browser settings. See{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
+                how Google uses information from sites that use its services
+              </a>
+              .
+            </p>
             <h2>8. Changes</h2>
             <p>We may update this policy from time to time. The latest version will always be available on this page.</p>
           </article>

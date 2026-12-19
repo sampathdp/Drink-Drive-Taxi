@@ -31,7 +31,7 @@ export const testimonials: Testimonial[] = [
     name: "Shehan Senaratne",
     role: "Customer",
     quote:
-      "Ruwan and Alash were excellent drivers, very friendly and easy to communicate with. Would highly recommend if you wanna enjoy having a drink and going home peacefully.",
+      "Ruwan and Akash were excellent drivers, very friendly and easy to communicate with. Would highly recommend if you wanna enjoy having a drink and going home peacefully.",
     source: "google",
   },
   {

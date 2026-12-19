@@ -16,10 +16,6 @@ export default function TermsPage() {
       <section className="section" style={{ paddingTop: 120 }}>
         <div className="container">
           <article className="prose legal">
-            <p className="legal-note">
-              Template content. These terms must be reviewed and completed by the business (and a legal adviser) — including cancellation fees,
-              waiting-time charges, payment terms and vehicle damage/insurance responsibilities — before launch.
-            </p>
             <h2>1. Bookings</h2>
             <p>
               Submitting the online form, a WhatsApp message or a phone request creates a booking <strong>request</strong>. A booking is confirmed only

@@ -7,6 +7,7 @@ import { BookingSection } from "@/components/home/BookingSection";
 import { EasyBookingSection } from "@/components/home/EasyBookingSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/home/CTASection";
+import { ServiceAreas } from "@/components/ui/ServiceAreas";
 
 export const metadata: Metadata = {
   title: { absolute: `${siteConfig.name} | Drink and Drive Service Colombo – Designated Driver Sri Lanka` },
@@ -24,6 +25,7 @@ export default function HomePage() {
       <BookingSection />
       <EasyBookingSection />
       <TestimonialsSection />
+      <ServiceAreas />
       <CTASection />
     </>
   );

@@ -16,6 +16,13 @@ const nextConfig: NextConfig = {
   // Old standalone pages now live as sections of /about and /services; blog and fleet were removed.
   redirects() {
     return [
+      // Send the old Vercel address to the real domain so search engines see one copy of the site.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "drink-drive-taxi.vercel.app" }],
+        destination: "https://gosafehomedrivers.lk/:path*",
+        statusCode: 301,
+      },
       { source: "/why-choose-us", destination: "/about#why-choose-us", permanent: true },
       { source: "/testimonials", destination: "/about#testimonials", permanent: true },
       { source: "/faq", destination: "/about#faq", permanent: true },

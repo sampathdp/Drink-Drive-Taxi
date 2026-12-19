@@ -39,8 +39,8 @@ export const siteConfig = {
     br: "BR 26072001",
     tin: "244580750",
   },
-  /** Absolute production URL — used for canonical links, sitemap and Open Graph */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Absolute production URL — used for canonical links, sitemap, structured data and Open Graph */
+  url: "https://gosafehomedrivers.lk",
   locale: "en_LK",
 
   /**
@@ -64,8 +64,8 @@ export const siteConfig = {
     phoneHref: "+94783339188",
     /** VERIFIED — cover says "Hotline / WhatsApp". International format without "+" */
     whatsapp: "94783339188",
-    /** TODO — no email supplied yet. Placeholder (reserved domain). */
-    email: "info@example.com",
+    /** CLIENT — contact email */
+    email: "rashmika1993@gmail.com",
     /** CLIENT COPY — head office */
     address: {
       street: "",
@@ -100,7 +100,79 @@ export const siteConfig = {
   ],
 
   /** CLIENT COPY — service areas */
-  serviceAreas: ["Colombo", "Galle", "Islandwide"],
+  serviceAreas: ["Colombo 01–15", "Greater Colombo & Suburbs", "Western Province", "Galle", "Islandwide"],
+  /** CLIENT COPY — home and contact page "Service Areas" section */
+  serviceAreaIntro: [
+    "Go Safe Home Drivers provides professional Drink and Drive, Designated Driver, Night Driver and Personal Driver Services across Colombo, Galle and throughout Sri Lanka.",
+    "Whether you need a driver after a party, a night out, a special event or for a personal journey, our professional drivers are ready to assist you. We provide 24/7 booking services, subject to driver availability.",
+  ],
+  serviceAreaGroups: [
+    {
+      title: "Colombo City Areas",
+      areas: [
+        "Colombo 01 – Fort",
+        "Colombo 02 – Slave Island, Union Place",
+        "Colombo 03 – Kollupitiya",
+        "Colombo 04 – Bambalapitiya",
+        "Colombo 05 – Havelock Town, Kirulapone",
+        "Colombo 06 – Wellawatte",
+        "Colombo 07 – Cinnamon Gardens",
+        "Colombo 08 – Borella",
+        "Colombo 09 – Dematagoda",
+        "Colombo 10 – Maradana",
+        "Colombo 11 – Pettah",
+        "Colombo 12 – Hulftsdorp",
+        "Colombo 13 – Kotahena",
+        "Colombo 14 – Grandpass",
+        "Colombo 15 – Mattakkuliya, Modara",
+      ],
+      text: "",
+    },
+    {
+      title: "Greater Colombo & Western Province",
+      areas: [
+        "Narahenpita",
+        "Thimbirigasyaya",
+        "Nugegoda",
+        "Rajagiriya",
+        "Battaramulla",
+        "Sri Jayawardenepura Kotte",
+        "Pelawatta",
+        "Maharagama",
+        "Kottawa",
+        "Dehiwala",
+        "Mount Lavinia",
+        "Moratuwa",
+        "Wattala",
+        "Kelaniya",
+        "Kiribathgoda",
+        "Kadawatha",
+        "Gampaha",
+        "Negombo",
+        "Panadura",
+        "Kalutara",
+        // From the client's earlier list
+        "Nawala",
+        "Pannipitiya",
+        "Thalawathugoda",
+        "Malabe",
+        "Kaduwela",
+        "Ratmalana",
+        "Ja-Ela",
+        "Katunayake",
+        "Peliyagoda",
+        "Horana",
+        "Pamankada",
+        "Panchikawatta",
+        "Kochchikade",
+        "Mutwal",
+      ],
+      text: "",
+    },
+    { title: "Galle", areas: [], text: "Galle City and surrounding areas." },
+    { title: "Islandwide Driver Service", areas: [], text: "We accept driver service bookings from all parts of Sri Lanka." },
+    { title: "Booking Availability", areas: [], text: "24 Hours a Day | 7 Days a Week. Islandwide bookings are arranged subject to driver availability." },
+  ],
   serviceAreaNote: "Colombo and islandwide service arrangements, subject to driver availability.",
 
   /** Facebook rating snapshot (12 Oct 2026). Update or remove if it changes. */
@@ -134,33 +206,34 @@ export const siteConfig = {
   hero: {
     /** Optional licensed transparent PNG of a vehicle for the hero. Empty = built-in SVG. */
     carImage: "",
+    /** CLIENT COPY — home page slides */
     slides: [
       {
-        eyebrow: "Don't drink and drive!",
-        title: ["Drink and drive?", "We'll drive you home!"],
-        text: ["Enjoy your night out without worrying about driving home —", "our driver drives your own vehicle to your destination."],
+        eyebrow: "Professional Driver Service in Colombo",
+        title: "Need a Drink and Drive Driver in Colombo?",
+        text: "Looking for a reliable Drink and Drive service in Colombo? Book a professional designated driver to drive your own vehicle safely home after parties, events, dinners or nights out. Available 24/7 across Colombo and selected areas of Sri Lanka.",
         cta: { label: "Book a Driver", href: "/booking" },
-        image: "/images/services/drink-and-drive-ride.jpg",
-        vehicle: "executive",
-        livery: "black",
+        image: "/images/services/night-driver.jpg",
+        vehicle: "sedan",
+        livery: "silver",
       },
       {
-        eyebrow: "Your safety is our priority!",
-        title: ["Your own vehicle.", "Driven by our driver."],
-        text: ["Professional and responsible drivers for nights out,", "events, hotels and corporate clients."],
+        eyebrow: "Your vehicle. Our professional driver.",
+        title: "Designated Driver Service in Colombo",
+        text: "Enjoy your journey without driving yourself. Our professional drivers drive your own car to your chosen destination. Ideal for hotel guests, business professionals, private events, weddings and special occasions.",
         cta: { label: "Our Services", href: "/services" },
         image: "/images/services/drink-and-drive.jpg",
         vehicle: "suv",
         livery: "white",
       },
       {
-        eyebrow: "Colombo · Islandwide",
-        title: ["Need a driver?", "Call or WhatsApp us 24/7!"],
-        text: ["Convenient phone and WhatsApp bookings —", "Colombo and islandwide service arrangements."],
+        eyebrow: "Don't drink and drive!",
+        title: "Drink and Drive? We'll Drive You Home Safely!",
+        text: "Had a night out in Colombo? Don't risk driving after drinking. Book Go Safe Home Drivers and let our responsible professional designated driver drive your own vehicle safely to your destination.",
         cta: { label: "Call 078 333 9188", href: "tel:+94783339188" },
-        image: "/images/services/night-driver.jpg",
-        vehicle: "sedan",
-        livery: "silver",
+        image: "/images/services/drink-and-drive-ride.jpg",
+        vehicle: "executive",
+        livery: "black",
       },
     ],
   },
