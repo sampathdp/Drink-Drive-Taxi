@@ -656,9 +656,14 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 10px;
+}
+@media (max-width: 600px) {
+  .town-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 .town-list li {
   background: var(--light);
@@ -960,6 +965,18 @@
 }
 .gallery-item__overlay svg {
   color: var(--primary);
+}
+/* Touch screens have no hover: keep the caption visible over a bottom gradient. */
+@media (hover: none) {
+  .gallery-item__overlay {
+    opacity: 1;
+    justify-content: flex-end;
+    padding: 16px;
+    background: linear-gradient(180deg, transparent 45%, rgba(20, 20, 20, 0.9));
+  }
+  .gallery-item__overlay svg {
+    display: none;
+  }
 }
 .gallery-item__caption {
   font-family: var(--font-primary);

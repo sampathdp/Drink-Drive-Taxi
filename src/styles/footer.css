@@ -304,6 +304,12 @@
 .copyright a:hover {
   color: var(--primary);
 }
+@media (max-width: 600px) {
+  /* Room for the floating buttons below the Privacy / Terms links. */
+  .copyright {
+    padding-bottom: calc(128px + env(safe-area-inset-bottom));
+  }
+}
 @media (max-width: 992px) {
   .copyright__inner {
     flex-direction: column;

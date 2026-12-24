@@ -36,7 +36,7 @@ export const siteConfig = {
   ],
   /** CLIENT COPY — business registration details (About Us page and footer) */
   registration: {
-    br: "BR 26072001",
+    br: "BR 260720001",
     tin: "244580750",
   },
   /** Absolute production URL — used for canonical links, sitemap, structured data and Open Graph */
@@ -65,7 +65,7 @@ export const siteConfig = {
     /** VERIFIED — cover says "Hotline / WhatsApp". International format without "+" */
     whatsapp: "94783339188",
     /** CLIENT — contact email */
-    email: "rashmika1993@gmail.com",
+    email: "gosafehomedrivers@gmail.com",
     /** CLIENT COPY — head office */
     address: {
       street: "",
@@ -96,7 +96,9 @@ export const siteConfig = {
 
   social: [
     { label: "Facebook", href: "https://www.facebook.com/p/Drink-and-drive-GSHC-100064494590314/" },
-    // TODO — client also lists TikTok, Instagram and Google Business Profile; add the URLs once supplied.
+    { label: "Instagram", href: "https://www.instagram.com/gosafehomedrives" },
+    { label: "TikTok", href: "https://www.tiktok.com/@gosafehomedrivers" },
+    // TODO — client also lists a Google Business Profile; add the URL once supplied.
   ],
 
   /** CLIENT COPY — service areas */

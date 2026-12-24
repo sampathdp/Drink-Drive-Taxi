@@ -22,7 +22,6 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [...siteConfig.keywords],
-  icons: { icon: siteConfig.logo.src, apple: siteConfig.logo.src },
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -30,13 +29,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     title: `${siteConfig.name} — Drink and Drive Service Sri Lanka`,
     description: siteConfig.description,
-    images: [{ url: "/images/gshc/night-city-drive.jpg", width: 1600, height: 1200, alt: `${siteConfig.name} — designated driver service` }],
+    images: [{ url: "/images/gshc/og-night-driver.jpg", width: 1200, height: 630, alt: `${siteConfig.name} — designated driver service` }],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Drink and Drive Service Sri Lanka`,
     description: siteConfig.description,
-    images: ["/images/gshc/night-city-drive.jpg"],
+    images: ["/images/gshc/og-night-driver.jpg"],
   },
   robots: { index: true, follow: true },
 };

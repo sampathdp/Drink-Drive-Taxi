@@ -531,6 +531,22 @@ svg {
     opacity: 0;
   }
 }
+/* Phones: both buttons sit on the right, clear of left-aligned links and text. */
+@media (max-width: 600px) {
+  .wa-float {
+    left: auto;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+  }
+  .scroll-top {
+    right: 15px;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+    width: 42px;
+    height: 42px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .wa-float::before {
     animation: none;

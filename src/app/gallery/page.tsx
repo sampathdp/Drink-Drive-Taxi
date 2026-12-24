@@ -31,7 +31,7 @@ export default function GalleryPage() {
             sub="Our gallery"
             id="gallery-title"
             title="Trusted drivers, every journey"
-            desc="From late-night drink and drive pickups to weddings and corporate events — a look at our team at work."
+            desc="From late-night drink and drive pickups to weddings and corporate events. Our team at work."
           />
           <div style={{ marginTop: 50 }} data-anim="fade-up">
             <GalleryGrid images={galleryImages} />

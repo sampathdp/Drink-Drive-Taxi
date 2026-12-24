@@ -17,7 +17,7 @@ Verified from the public Facebook page on 12 Oct 2026, and stored in `src/config
 
 - Email address
 - Street address
-- TikTok and Instagram handles
+- Google Business Profile URL
 - Owner or founder name
 - Pricing approach
 - Transmissions and vehicle types the drivers cover

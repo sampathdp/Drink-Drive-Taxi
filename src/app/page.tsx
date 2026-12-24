@@ -4,6 +4,7 @@ import { HeroSlider } from "@/components/home/HeroSlider";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { BookingSection } from "@/components/home/BookingSection";
+import { PricingSection } from "@/components/home/PricingSection";
 import { EasyBookingSection } from "@/components/home/EasyBookingSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/home/CTASection";
@@ -22,6 +23,7 @@ export default function HomePage() {
       <HeroSlider />
       <AboutSection />
       <ServicesSection />
+      <PricingSection />
       <BookingSection />
       <EasyBookingSection />
       <TestimonialsSection />

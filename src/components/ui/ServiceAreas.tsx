@@ -14,7 +14,7 @@ export function ServiceAreas() {
           title="Our Service Areas – Colombo, Galle & Islandwide"
           desc={
             <>
-              {intro}
+              {intro}{" "}
               <br />
               <br />
               {more}

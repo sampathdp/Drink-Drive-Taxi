@@ -9,6 +9,7 @@ import { ServiceCard } from "@/components/services/ServiceCard";
 import { SideCTA } from "@/components/ui/SideCTA";
 import { ButtonLink } from "@/components/ui/AnimatedButton";
 import { BookingSection } from "@/components/home/BookingSection";
+import { PricingSection } from "@/components/home/PricingSection";
 
 export const metadata = pageMeta({
   title: "Our Driver Services",
@@ -127,6 +128,7 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+      <PricingSection />
       <BookingSection />
     </>
   );

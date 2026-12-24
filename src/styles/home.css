@@ -663,19 +663,6 @@
 .service-card:hover .service-card__shape::after {
   height: 140px;
 }
-.service-card__car {
-  position: absolute;
-  right: -30px;
-  bottom: -12px;
-  width: 230px;
-  transition:
-    right 0.3s var(--ease-out-quart),
-    bottom 0.3s var(--ease-out-quart);
-}
-.service-card:hover .service-card__car {
-  bottom: -16px;
-  right: 0;
-}
 .service-card__body {
   background-color: var(--white);
   padding: 30px;
@@ -1742,3 +1729,14 @@
   font-weight: 600;
   color: var(--dark);
 }
+
+/* Pricing cards */
+.price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 50px; }
+.price-card { display: flex; flex-direction: column; gap: 20px; padding: 36px 28px; background: var(--white); border: 1px solid var(--border); border-top: 4px solid var(--dark); box-shadow: var(--shadow-lg); }
+.price-card--featured { border-top-color: var(--primary); }
+.price-card h3 { font-family: var(--font-primary); font-size: 22px; line-height: 1.3; color: var(--dark); }
+.price-card ul { display: grid; gap: 12px; color: var(--grey); }
+.price-card li strong { color: var(--dark); }
+.price-card__actions { display: grid; gap: 12px; margin-top: auto; }
+.price-note { max-width: 720px; margin: 30px auto 0; text-align: center; font-size: 14px; color: var(--grey); }
+.price-note a { color: var(--primary-ink); font-weight: 700; }
