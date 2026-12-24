@@ -42,7 +42,7 @@ export const bookingSchema = z
     dropoff: z.string().trim().min(3, "Please enter your destination.").max(160),
     date: z.string().regex(dateRegex, "Please choose a booking date."),
     time: z.string().regex(timeRegex, "Please choose a preferred pickup time."),
-    vehicle: z.enum(vehicleValues, { errorMap: () => ({ message: "Please choose your vehicle type." }) }),
+    vehicle: z.enum(vehicleValues, { error: "Please choose your vehicle type." }),
     /** Pre-filled from ?service= on the booking page; not shown as a field */
     service: z.enum(serviceValues).optional().default(""),
     notes: z.string().trim().max(1000, "Please keep additional requirements under 1000 characters.").optional().default(""),
