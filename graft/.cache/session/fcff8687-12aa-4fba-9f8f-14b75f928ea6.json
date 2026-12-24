@@ -7,7 +7,7 @@
   "injectedPointers": [],
   "nudges": 0,
   "host": "claude-code",
-  "inputCostMicros": 290450,
-  "inputTokensBilled": 611627,
-  "lastBillingUuid": "bfccbfb5-c310-403d-b47c-e5ea7cdec965"
+  "inputCostMicros": 469975,
+  "inputTokensBilled": 1425840,
+  "lastBillingUuid": "4ee0cbc4-1b27-4c78-9df1-0390436df22e"
 }
