@@ -24,7 +24,7 @@ export function localDateString(d = new Date()) {
 }
 
 /**
- * Shared booking schema — used by the client form and re-validated in the API route.
+ * Shared booking schema — used by the client form and mirrored in public/api/bookings.php.
  * Date checks allow one day of slack on the server so visitors in other time zones
  * are not rejected; the client applies the precise "not in the past" check.
  */

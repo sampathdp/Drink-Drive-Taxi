@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Form endpoints (the site calls /api/bookings and /api/contact)
+  RewriteRule ^api/(bookings|contact)/?$ api/$1.php [L]
+
+  # Old pages
+  RewriteRule ^why-choose-us/?$ /about/#why-choose-us [R=301,L,NE]
+  RewriteRule ^testimonials/?$ /about/#testimonials [R=301,L,NE]
+  RewriteRule ^faq/?$ /about/#faq [R=301,L,NE]
+  RewriteRule ^services/([^/.]+)/?$ /services/#$1 [R=301,L,NE]
+  RewriteRule ^(blog|fleet)(/.*)?$ / [R=301,L]
+</IfModule>

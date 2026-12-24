@@ -13,30 +13,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Old standalone pages now live as sections of /about and /services; blog and fleet were removed.
-  redirects() {
-    return [
-      // Send the old Vercel address to the real domain so search engines see one copy of the site.
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "drink-drive-taxi.vercel.app" }],
-        destination: "https://gosafehomedrivers.lk/:path*",
-        statusCode: 301,
-      },
-      { source: "/why-choose-us", destination: "/about#why-choose-us", permanent: true },
-      { source: "/testimonials", destination: "/about#testimonials", permanent: true },
-      { source: "/faq", destination: "/about#faq", permanent: true },
-      { source: "/services/:slug", destination: "/services#:slug", permanent: true },
-      { source: "/blog/:path*", destination: "/", permanent: true },
-      { source: "/fleet/:path*", destination: "/", permanent: true },
-    ];
-  },
-  images: {
-    formats: ["image/avif", "image/webp"],
-    qualities: [50, 60, 70, 75],
-    // Google review author photos
-    remotePatterns: [{ protocol: "https", hostname: "lh3.googleusercontent.com" }],
-  },
+  // Static export to out/ for PHP-only hosting. Redirects live in public/.htaccess,
+  // and the booking/contact endpoints are the PHP files in public/api/.
+  output: "export",
+  trailingSlash: true,
+  // No image optimisation server on static hosting.
+  images: { unoptimized: true },
 };
 
 export default nextConfig;

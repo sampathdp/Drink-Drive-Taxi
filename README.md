@@ -51,7 +51,7 @@ All code here is original, and all assets are either CC0 or original. No theme s
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build && npm start
+npm run build      # static site in out/
 ```
 
 ## Client branding: edit one file
@@ -70,24 +70,29 @@ Content lives in `src/data/`: `services.ts`, `vehicles.ts`, `blog.ts`, `faq.ts` 
 
 ## Booking flow (honest by design)
 
-1. The form validates on the client (Zod), then `POST /api/bookings` re-validates on the server. The form also has a honeypot field.
-2. The route hands the booking to a `BookingStore` (`src/lib/booking-store.ts`):
-   - **Default (development):** the booking is logged on the server and **not stored**. The visitor is told plainly that online booking is not connected yet, and is offered Call and WhatsApp buttons that carry the details pre-filled.
+1. The form validates on the client (Zod), then `POST /api/bookings` (`public/api/bookings.php`) re-validates on the server. The form also has a honeypot field.
+2. The endpoint forwards the booking:
+   - **No webhook set:** the booking is **not stored**. The visitor is told plainly that online booking is not connected yet, and is offered Call and WhatsApp buttons that carry the details pre-filled.
    - **`BOOKING_WEBHOOK_URL` set:** the booking JSON is POSTed to that URL (Zapier, Make, n8n, a serverless function and so on). Only then does the UI say the request was received.
 3. A booking is never presented as *confirmed*: the copy states that the team will confirm availability and the fare. No prices, payments or availability are invented.
 4. **Send via WhatsApp** builds an encoded `wa.me` message containing every booking field.
 
-To use a database, implement `BookingStore` and return it from `getBookingStore()`. Email/WhatsApp notifications and an admin dashboard can hook in at the same point.
-
-### Environment variables (`.env.local`)
+### Settings (GitHub repository secrets)
 
 | Variable | Purpose |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Production URL, used for canonical links, Open Graph and the sitemap |
+| `FTP_HOST` / `FTP_USERNAME` / `FTP_PASSWORD` | cPanel FTP account |
+| `GOOGLE_PLACES_API_KEY` / `GOOGLE_PLACE_ID` | Live Google reviews, fetched at build time |
 | `BOOKING_WEBHOOK_URL` / `BOOKING_WEBHOOK_SECRET` | Where booking requests are forwarded (server-side only) |
 | `CONTACT_WEBHOOK_URL` | Where contact-form messages are forwarded |
 
 Without these, the contact form also reports honestly that the message was not delivered.
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds the static export and uploads it by FTP on every push to `master`, and once a day to refresh Google reviews. Set the repository variable `FTP_SERVER_DIR` if the web root is not `public_html/` relative to the FTP login.
+
+The PHP endpoints do not run under `npm run dev`, so form submission can only be tested on a PHP server.
 
 ## Animation system
 
