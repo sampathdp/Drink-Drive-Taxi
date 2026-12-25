@@ -14,7 +14,7 @@ export function Preloader() {
     const finish = () => window.setTimeout(() => setDone(true), 250);
     if (document.readyState === "complete") finish();
     else window.addEventListener("load", finish, { once: true });
-    const fallback = window.setTimeout(() => setDone(true), 2500);
+    const fallback = window.setTimeout(() => setDone(true), 1200);
     return () => {
       window.removeEventListener("load", finish);
       window.clearTimeout(fallback);

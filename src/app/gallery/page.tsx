@@ -7,8 +7,8 @@ import { GalleryGrid } from "@/components/gallery/GalleryGrid";
 import { CTASection } from "@/components/home/CTASection";
 
 export const metadata = pageMeta({
-  title: "Gallery",
-  description: `Photos of ${siteConfig.name} drivers and event vehicles — professional designated drivers who drive your own vehicle safely in Colombo and islandwide.`,
+  title: "Driver & Event Car Photos",
+  description: `Photos of ${siteConfig.name} designated drivers, wedding cars and event vehicles in Colombo and across Sri Lanka.`,
   path: "/gallery",
 });
 

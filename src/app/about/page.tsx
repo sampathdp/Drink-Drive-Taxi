@@ -4,6 +4,7 @@ import { faqs } from "@/data/faq";
 import { howItWorks } from "@/data/services";
 import { testimonials } from "@/data/testimonials";
 import { pageMeta } from "@/lib/seo";
+import { jsonLdHtml } from "@/lib/utils";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { BreadcrumbBanner } from "@/components/ui/BreadcrumbBanner";
 import { AboutSection } from "@/components/home/AboutSection";
@@ -17,8 +18,8 @@ import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { SideCTA } from "@/components/ui/SideCTA";
 
 export const metadata = pageMeta({
-  title: "About Us",
-  description: `${siteConfig.name} is a professional designated driver service in Sri Lanka, with a head office in Galle and a Colombo service location in Borella. Our mission, vision, values and commitment.`,
+  title: "About Our Designated Drivers in Sri Lanka",
+  description: `${siteConfig.name} is a designated driver service in Sri Lanka with offices in Galle and Borella, Colombo. Read our values, reviews and FAQs.`,
   path: "/about",
 });
 
@@ -207,7 +208,7 @@ export default async function AboutPage() {
       </section>
 
       <CTASection />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(faqJsonLd)} />
     </>
   );
 }

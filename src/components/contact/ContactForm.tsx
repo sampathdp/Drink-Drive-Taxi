@@ -6,7 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { LoaderCircle } from "lucide-react";
 import { contactSchema, type ContactData, type ContactInput } from "@/lib/validations";
 
-type Status = "idle" | "loading" | "sent" | "not-delivered" | "error";
+type Status = "idle" | "loading" | "sent" | "error";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -28,8 +28,8 @@ export function ContactForm() {
       const res = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error ?? "Something went wrong.");
-      setStatus(json.delivered ? "sent" : "not-delivered");
-      if (json.delivered) reset();
+      setStatus("sent");
+      reset();
     } catch (e) {
       setErr(e instanceof Error ? e.message : "Something went wrong.");
       setStatus("error");
@@ -78,12 +78,6 @@ export function ContactForm() {
       </button>
       <div aria-live="polite">
         {status === "sent" && <div className="form-alert form-alert--success">Thank you — your message has been sent. We will reply as soon as possible.</div>}
-        {status === "not-delivered" && (
-          <div className="form-alert form-alert--info">
-            Your message is valid, but the contact form is <strong>not connected yet</strong>, so it was not delivered. Please email or call us
-            directly.
-          </div>
-        )}
         {status === "error" && <div className="form-alert form-alert--error">{error}</div>}
       </div>
     </form>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { absoluteUrl } from "@/lib/utils";
+import { absoluteUrl, jsonLdHtml } from "@/lib/utils";
 
 interface Crumb {
   label: string;
@@ -64,7 +64,7 @@ export function BreadcrumbBanner({ title, text, crumbs, image = "/images/backgro
           </ol>
         </nav>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
     </section>
   );
 }

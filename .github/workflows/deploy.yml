@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: '30 18 * * *'
 
+permissions:
+  contents: read
+
 # One deploy at a time: two runs mirroring to the same FTP account would race.
 concurrency:
   group: deploy-production
@@ -62,10 +65,9 @@ jobs:
           php -r '$c = []; foreach (["BOOKING_WEBHOOK_URL", "BOOKING_WEBHOOK_SECRET", "CONTACT_WEBHOOK_URL"] as $k) $c[$k] = (string) getenv($k); file_put_contents("out/api/config.php", "<?php\nreturn " . var_export($c, true) . ";\n");'
           for file in out/api/*.php; do php -l "$file"; done
           test -f out/.htaccess
-          if [ -z "$BOOKING_WEBHOOK_URL" ]; then echo "::warning::BOOKING_WEBHOOK_URL is not set, online bookings will not reach the business"; fi
-
+          
       - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5 (pinned: it receives the FTP password)
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
@@ -84,6 +86,10 @@ jobs:
       - name: Smoke test site
         continue-on-error: true
         run: |
+          for path in /.ftp-deploy-sync-state.json /api/config.php; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")
+            if [ "$code" != "403" ]; then echo "::warning::$path returned HTTP $code, expected 403"; fi
+          done
           for path in / /booking/ /contact/; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "$SITE_URL$path")
             echo "GET $path -> HTTP $code"

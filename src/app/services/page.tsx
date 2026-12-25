@@ -3,6 +3,7 @@ import { BadgeCheck, Clock, Headphones, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { howItWorks, services } from "@/data/services";
 import { pageMeta } from "@/lib/seo";
+import { absoluteUrl, jsonLdHtml } from "@/lib/utils";
 import { BreadcrumbBanner } from "@/components/ui/BreadcrumbBanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceCard } from "@/components/services/ServiceCard";
@@ -12,11 +13,25 @@ import { BookingSection } from "@/components/home/BookingSection";
 import { PricingSection } from "@/components/home/PricingSection";
 
 export const metadata = pageMeta({
-  title: "Our Driver Services",
+  title: "Drink and Drive & Night Driver Services Colombo",
   description:
-    "Drink and drive service, night driver service, personal driver service, VIP and corporate drivers, and hotel and event driver arrangements — professional drivers for your own vehicle in Colombo and islandwide.",
+    "Drink and drive, night, personal, VIP, corporate, hotel and event drivers for your own vehicle, Colombo and islandwide. Colombo drink and drive fares from LKR 2,300.",
   path: "/services",
 });
+
+const servicesJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": services.map((s) => ({
+    "@type": "Service",
+    "@id": `${absoluteUrl("/services")}#${s.slug}`,
+    name: s.title,
+    description: s.short,
+    image: `${siteConfig.url}${s.image}`,
+    url: `${absoluteUrl("/services")}#${s.slug}`,
+    provider: { "@id": `${siteConfig.url}/#business` },
+    areaServed: { "@type": "Country", name: "Sri Lanka" },
+  })),
+};
 
 const highlightIcons = [Clock, BadgeCheck, ShieldCheck, Headphones];
 
@@ -130,6 +145,7 @@ export default function ServicesPage() {
       </section>
       <PricingSection />
       <BookingSection />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(servicesJsonLd)} />
     </>
   );
 }

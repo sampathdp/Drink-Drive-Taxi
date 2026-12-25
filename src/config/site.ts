@@ -92,7 +92,6 @@ export const siteConfig = {
     { label: "Phone & WhatsApp", value: "Available 24/7" },
     { label: "Drivers", value: "Subject to availability" },
   ],
-  openingHoursSpec: "Mo-Su 00:00-23:59",
 
   social: [
     { label: "Facebook", href: "https://www.facebook.com/p/Drink-and-drive-GSHC-100064494590314/" },

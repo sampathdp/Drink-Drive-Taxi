@@ -24,13 +24,20 @@ if ($errors) {
     respond(422, ['error' => 'Please check the highlighted fields.', 'fieldErrors' => $errors]);
 }
 
-$url = config('CONTACT_WEBHOOK_URL');
-if ($url === '') {
-    respond(200, ['ok' => true, 'delivered' => false]);
-}
+limit_rate('contact');
 
-if (!post_webhook($url, ['type' => 'contact.message', 'message' => $message, 'receivedAt' => gmdate('Y-m-d\TH:i:s\Z')])) {
-    error_log('[contact] webhook failed');
+// Email is the main delivery; the webhook is an optional extra.
+$mailed = send_mail('New website message', 'New message from the contact form', [
+    'Name' => $message['name'], 'Email' => $message['email'], 'Phone' => $message['phone'],
+    'Subject' => $message['subject'], 'Message' => $message['message'],
+]);
+if (!$mailed) error_log('[contact] email failed');
+
+$url = config('CONTACT_WEBHOOK_URL');
+$hooked = $url !== '' && post_webhook($url, ['type' => 'contact.message', 'message' => $message, 'receivedAt' => gmdate('Y-m-d\TH:i:s\Z')]);
+if ($url !== '' && !$hooked) error_log('[contact] webhook failed');
+
+if (!$mailed && !$hooked) {
     respond(502, ['error' => 'We could not send your message. Please email or call us.']);
 }
 

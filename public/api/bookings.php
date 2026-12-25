@@ -48,16 +48,23 @@ $booking = ['id' => 'BK-' . gmdate('ymd') . '-' . strtoupper(bin2hex(random_byte
     + $data
     + ['status' => 'pending', 'createdAt' => gmdate('Y-m-d\TH:i:s\Z')];
 
-$url = config('BOOKING_WEBHOOK_URL');
-if ($url === '') {
-    respond(200, ['ok' => true, 'id' => $booking['id'], 'persisted' => false, 'mode' => 'development',
-        'message' => 'We checked your booking details, but online bookings are not yet connected to our team.']);
-}
+limit_rate('booking');
 
-if (!post_webhook($url, ['type' => 'booking.created', 'booking' => $booking], config('BOOKING_WEBHOOK_SECRET'))) {
-    error_log('[booking] webhook failed');
+// Email is the main delivery; the webhook is an optional extra.
+$mailed = send_mail('New booking ' . $booking['id'], 'New booking request ' . $booking['id'], [
+    'Name' => $data['name'], 'Phone' => $data['phone'], 'WhatsApp' => $data['whatsapp'],
+    'Pickup' => $data['pickup'], 'Destination' => $data['dropoff'], 'Date' => $data['date'], 'Time' => $data['time'],
+    'Vehicle' => $data['vehicle'], 'Service' => $data['service'], 'Notes' => $data['notes'],
+]);
+if (!$mailed) error_log('[booking] email failed');
+
+$url = config('BOOKING_WEBHOOK_URL');
+$hooked = $url !== '' && post_webhook($url, ['type' => 'booking.created', 'booking' => $booking], config('BOOKING_WEBHOOK_SECRET'));
+if ($url !== '' && !$hooked) error_log('[booking] webhook failed');
+
+if (!$mailed && !$hooked) {
     respond(502, ['error' => 'We could not save your request right now. Please call or WhatsApp us instead.']);
 }
 
-respond(200, ['ok' => true, 'id' => $booking['id'], 'persisted' => true, 'mode' => 'webhook',
+respond(200, ['ok' => true, 'id' => $booking['id'], 'persisted' => true, 'mode' => $mailed ? 'email' : 'webhook',
     'message' => "Thank you! Our team will contact you shortly. Your booking will be confirmed only after our team verifies the driver's availability and the agreed-upon fare."]);

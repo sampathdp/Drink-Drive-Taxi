@@ -9,8 +9,8 @@ import { ContactForm } from "@/components/contact/ContactForm";
 import { ButtonLink } from "@/components/ui/AnimatedButton";
 
 export const metadata = pageMeta({
-  title: "Contact Us",
-  description: `Call or WhatsApp ${siteConfig.name} to hire a driver in Colombo or islandwide. Head office in Galle, Colombo service location in Borella.`,
+  title: "Contact Us – 24/7 Driver Hotline",
+  description: `Call or WhatsApp ${siteConfig.contact.phone} to hire a driver in Colombo or islandwide, 24/7. Head office in Galle, Colombo service location in Borella.`,
   path: "/contact",
 });
 

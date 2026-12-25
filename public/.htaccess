@@ -12,8 +12,16 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP_HOST} ^www\. [NC]
   RewriteRule ^ https://gosafehomedrivers.lk%{REQUEST_URI} [R=301,L]
 
+  # Never serve dotfiles (the FTP deploy keeps its file list in one) or the PHP internals
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F,L]
+  RewriteRule ^api/(_lib|config)\.php$ - [F,NC,L]
+
   # Form endpoints (the site calls /api/bookings and /api/contact)
   RewriteRule ^api/(bookings|contact)/?$ api/$1.php [L]
+
+  # One URL per page
+  RewriteCond %{THE_REQUEST} \s/([^\s?]*/)?index\.html[\s?]
+  RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
 
   # Old pages
   RewriteRule ^why-choose-us/?$ /about/#why-choose-us [R=301,L,NE]
@@ -21,4 +29,25 @@ ErrorDocument 404 /404.html
   RewriteRule ^faq/?$ /about/#faq [R=301,L,NE]
   RewriteRule ^services/([^/.]+)/?$ /services/#$1 [R=301,L,NE]
   RewriteRule ^(blog|fleet)(/.*)?$ / [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  # Next.js inlines its page data as scripts, so a static export needs 'unsafe-inline'.
+  # Any third-party tag (Google Analytics, Ads, Maps) must be allowed here before it will load.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.googleusercontent.com; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+
+  # Pages must be revalidated so a deploy is visible at once
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Next.js navigation data, not pages
+  <FilesMatch "^(index|__next.*)\.txt$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
 </IfModule>

@@ -8,9 +8,9 @@ import { BookingForm } from "@/components/booking/BookingForm";
 import { WhatsAppIcon } from "@/components/ui/Icons";
 
 export const metadata = pageMeta({
-  title: "Book Your Driver",
+  title: "Book a Drink and Drive Driver in Colombo",
   description:
-    "Book a drink and drive driver online, by phone or WhatsApp. Safe, convenient and professional driver service in Colombo and islandwide — hire a driver to take you and your vehicle home.",
+    "Book a drink and drive driver online, by phone or WhatsApp, 24/7. We drive you and your own vehicle home in Colombo and islandwide.",
   path: "/booking",
 });
 

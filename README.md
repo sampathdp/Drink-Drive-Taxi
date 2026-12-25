@@ -71,9 +71,9 @@ Content lives in `src/data/`: `services.ts`, `vehicles.ts`, `blog.ts`, `faq.ts` 
 ## Booking flow (honest by design)
 
 1. The form validates on the client (Zod), then `POST /api/bookings` (`public/api/bookings.php`) re-validates on the server. The form also has a honeypot field.
-2. The endpoint forwards the booking:
-   - **No webhook set:** the booking is **not stored**. The visitor is told plainly that online booking is not connected yet, and is offered Call and WhatsApp buttons that carry the details pre-filled.
-   - **`BOOKING_WEBHOOK_URL` set:** the booking JSON is POSTed to that URL (Zapier, Make, n8n, a serverless function and so on). Only then does the UI say the request was received.
+2. The endpoint emails the booking to `gosafehomedrivers@gmail.com` with PHP `mail()`, from `no-reply@gosafehomedrivers.lk`.
+   - If `BOOKING_WEBHOOK_URL` is set, the booking JSON is also POSTed to that URL (Zapier, Make, n8n and so on).
+   - The UI says the request was received only if the email or the webhook succeeded. Otherwise the visitor is asked to call or WhatsApp.
 3. A booking is never presented as *confirmed*: the copy states that the team will confirm availability and the fare. No prices, payments or availability are invented.
 4. **Send via WhatsApp** builds an encoded `wa.me` message containing every booking field.
 
@@ -86,7 +86,13 @@ Content lives in `src/data/`: `services.ts`, `vehicles.ts`, `blog.ts`, `faq.ts` 
 | `BOOKING_WEBHOOK_URL` / `BOOKING_WEBHOOK_SECRET` | Where booking requests are forwarded (server-side only) |
 | `CONTACT_WEBHOOK_URL` | Where contact-form messages are forwarded |
 
-Without these, the contact form also reports honestly that the message was not delivered.
+The contact form is delivered the same way as bookings: by email, plus the webhook if one is set.
+
+## Security and images
+
+- `public/.htaccess` sets the security headers, including a Content-Security-Policy. Third-party scripts such as Google Analytics are blocked until their domains are added there.
+- The form endpoints accept same-origin JSON only, and at most 10 submissions per visitor every 10 minutes.
+- `scripts/postbuild.mjs` writes resized WebP copies of `public/images` to `out/_img`; `src/lib/image-loader.ts` points `next/image` at them.
 
 ## Deployment
 

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { deviceSizes, imageSizes } from "./image-sizes.mjs";
 
 const nextConfig: NextConfig = {
   // Cache Components is intentionally off: every page is static marketing content
@@ -17,8 +18,9 @@ const nextConfig: NextConfig = {
   // and the booking/contact endpoints are the PHP files in public/api/.
   output: "export",
   trailingSlash: true,
-  // No image optimisation server on static hosting.
-  images: { unoptimized: true },
+  poweredByHeader: false,
+  // No image optimisation server on static hosting: scripts/postbuild.mjs writes the resized files.
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts", deviceSizes, imageSizes },
 };
 
 export default nextConfig;

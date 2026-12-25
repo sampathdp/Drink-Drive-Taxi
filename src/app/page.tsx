@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/config/site";
+import { pageMeta } from "@/lib/seo";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { AboutSection } from "@/components/home/AboutSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
@@ -10,10 +10,12 @@ import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CTASection } from "@/components/home/CTASection";
 import { ServiceAreas } from "@/components/ui/ServiceAreas";
 
+const title = "Drink and Drive Service Colombo | Go Safe Home Drivers";
+const description = "24/7 drink and drive service in Colombo and islandwide. A professional designated driver takes you home in your own vehicle. Call or WhatsApp 078 333 9188.";
+
 export const metadata: Metadata = {
-  title: { absolute: `${siteConfig.name} | Drink and Drive Service Colombo – Designated Driver Sri Lanka` },
-  description: siteConfig.description,
-  alternates: { canonical: "/" },
+  ...pageMeta({ title, description, path: "/" }),
+  title: { absolute: title },
 };
 
 /** Section order follows the reference "Home Default" layout. */

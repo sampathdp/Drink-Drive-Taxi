@@ -4,6 +4,8 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { shareImage } from "@/lib/seo";
+import { jsonLdHtml } from "@/lib/utils";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Cursor, Preloader, ScrollToTop, WhatsAppButton } from "@/components/ui/ClientChrome";
@@ -22,22 +24,21 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [...siteConfig.keywords],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: siteConfig.name,
     locale: siteConfig.locale,
     title: `${siteConfig.name} — Drink and Drive Service Sri Lanka`,
     description: siteConfig.description,
-    images: [{ url: "/images/gshc/og-night-driver.jpg", width: 1200, height: 630, alt: `${siteConfig.name} — designated driver service` }],
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: `${siteConfig.name} — Drink and Drive Service Sri Lanka`,
     description: siteConfig.description,
-    images: ["/images/gshc/og-night-driver.jpg"],
+    images: [shareImage],
   },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
 };
 
 export const viewport: Viewport = {
@@ -49,14 +50,15 @@ export const viewport: Viewport = {
 function LocalBusinessJsonLd() {
   if (!siteConfig.structuredData.enabled) return null;
   const { countryCode } = siteConfig.contact.address;
-  const data = {
-    "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "TaxiService"],
+  const business = {
+    "@type": "LocalBusiness",
     "@id": `${siteConfig.url}/#business`,
-    serviceType: "Drink and drive / designated driver service",
     alternateName: siteConfig.tradingName,
     slogan: siteConfig.tagline,
-    image: `${siteConfig.url}${siteConfig.logo.src}`,
+    logo: `${siteConfig.url}${siteConfig.logo.src}`,
+    image: `${siteConfig.url}${shareImage.url}`,
+    priceRange: "From LKR 2,300",
+    currenciesAccepted: "LKR",
     sameAs: siteConfig.social.map((s) => s.href),
     name: siteConfig.name,
     url: siteConfig.url,
@@ -69,12 +71,26 @@ function LocalBusinessJsonLd() {
     areaServed: [...siteConfig.serviceAreaGroups.flatMap((g) => g.areas), "Galle"]
       .map((name) => ({ "@type": "Place", name }))
       .concat({ "@type": "Country", name: "Sri Lanka" }),
-    openingHours: siteConfig.openingHoursSpec,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: "00:00",
+      closes: "23:59",
+    },
     description: siteConfig.description,
     taxID: siteConfig.registration.tin,
     knowsAbout: siteConfig.keywords,
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+  const website = {
+    "@type": "WebSite",
+    "@id": `${siteConfig.url}/#website`,
+    url: `${siteConfig.url}/`,
+    name: siteConfig.name,
+    alternateName: siteConfig.tradingName,
+    inLanguage: "en",
+    publisher: { "@id": business["@id"] },
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml({ "@context": "https://schema.org", "@graph": [business, website] })} />;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
